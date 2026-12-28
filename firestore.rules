@@ -1,0 +1,54 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidLeaderboardEntry(data) {
+      return data.keys().hasAll(['name', 'score', 'level', 'createdAt'])
+        && data.keys().hasOnly(['name', 'score', 'level', 'createdAt'])
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 24
+        && data.name.matches('.*\\S.*')
+        && data.score is int
+        && data.score >= 1
+        && data.score <= 9999
+        && data.level is int
+        && data.level >= 1
+        && data.level <= 99
+        && data.createdAt is timestamp
+        && data.createdAt == request.time;
+    }
+
+    // Public Top-10 birthday mini-game leaderboard (non-PII, one doc per normalized name, monotonic high-score updates only)
+    match /leaderboard/{entryId} {
+      allow get: if isValidId(entryId);
+      allow list: if request.query.limit != null
+        && request.query.limit <= 10
+        && resource.data.score >= 1
+        && resource.data.score <= 9999;
+      allow create: if isValidId(entryId) && isValidLeaderboardEntry(incoming());
+      allow update: if isValidId(entryId)
+        && isValidLeaderboardEntry(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'score', 'level', 'createdAt'])
+        && incoming().score > existing().score;
+      allow delete: if false;
+    }
+  }
+}

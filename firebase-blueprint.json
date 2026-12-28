@@ -1,0 +1,38 @@
+{
+  "entities": {
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "A public, immutable score entry for the Catch the Treats birthday mini-game top-10 leaderboard. Contains no PII.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Display nickname entered by the player.",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": ".*\\S.*"
+        },
+        "score": {
+          "type": "integer",
+          "description": "Final game score (1 to 9999)."
+        },
+        "level": {
+          "type": "integer",
+          "description": "Highest wave level reached during the run (1 to 99)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the score was recorded."
+        }
+      },
+      "required": ["name", "score", "level", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/leaderboard/{entryId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public top-10 leaderboard entries for the birthday mini-game."
+    }
+  }
+}

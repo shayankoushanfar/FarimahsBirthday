@@ -1967,12 +1967,23 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 12px;
+        gap: 6px;
+      }
+
+      .hud-stats > span:not(.hud-sep) {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.86);
+        border: 1.5px solid rgba(255, 209, 220, 0.72);
+        box-shadow: 0 3px 10px -6px rgba(165, 92, 128, 0.3);
+        font-size: 0.85rem;
       }
 
       .hud-sep {
-        color: var(--ink-muted);
-        opacity: 0.55;
+        display: none;
       }
 
       .hud-combo {
@@ -2081,6 +2092,175 @@
         filter: hue-rotate(10deg) saturate(1.08);
       }
 
+      .game-arena.is-storm {
+        background:
+          radial-gradient(circle at 18% 12%, rgba(168, 150, 235, 0.55) 0%, transparent 45%),
+          radial-gradient(circle at 82% 20%, rgba(122, 108, 186, 0.55) 0%, transparent 48%),
+          linear-gradient(180deg, #3c3158 0%, #584579 52%, #765c8e 82%, #4a4f69 100%);
+        border-color: #d6c8ff;
+        box-shadow:
+          inset 0 0 38px rgba(210, 190, 255, 0.35),
+          0 0 0 3px rgba(173, 148, 255, 0.45),
+          0 16px 34px -14px rgba(56, 40, 96, 0.6);
+      }
+
+      .game-arena.is-storm.is-flash {
+        box-shadow:
+          inset 0 0 90px rgba(255, 255, 255, 0.85),
+          0 0 0 4px rgba(255, 248, 190, 0.9),
+          0 16px 34px -14px rgba(155, 130, 255, 0.7);
+      }
+
+      /* Thunder lane warning column */
+      .thunder-warn {
+        position: absolute;
+        top: 0;
+        bottom: 14px;
+        width: 44px;
+        pointer-events: none;
+        z-index: 3;
+        border-radius: 14px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 242, 140, 0.55) 0%,
+          rgba(218, 195, 255, 0.22) 70%,
+          rgba(255, 242, 140, 0.5) 100%
+        );
+        border-left: 2px dashed rgba(255, 244, 163, 0.9);
+        border-right: 2px dashed rgba(255, 244, 163, 0.9);
+        animation: thunderWarnPulse 220ms ease-in-out infinite alternate;
+      }
+
+      @keyframes thunderWarnPulse {
+        from {
+          opacity: 0.35;
+        }
+        to {
+          opacity: 0.95;
+        }
+      }
+
+      /* Compact active buffs bar inside arena */
+      .game-buffs {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 6;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        pointer-events: none;
+      }
+
+      .buff-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-family: var(--font-round);
+        font-size: 0.72rem;
+        font-weight: 800;
+        background: rgba(255, 255, 255, 0.9);
+        border: 1.5px solid #ffffff;
+        color: var(--ink);
+        box-shadow: 0 4px 10px -4px rgba(100, 60, 95, 0.25);
+      }
+
+      .buff-chip[hidden] {
+        display: none;
+      }
+
+      .buff-chip svg {
+        width: 13px;
+        height: 13px;
+        flex: 0 0 auto;
+      }
+
+      .buff-chip--storm {
+        background: rgba(74, 53, 118, 0.92);
+        border-color: #d7c7ff;
+        color: #fff6b3;
+      }
+
+      .buff-chip--shield {
+        background: rgba(226, 252, 245, 0.95);
+        border-color: #7bd6be;
+        color: #216654;
+      }
+
+      .buff-chip--magnet {
+        background: rgba(248, 232, 255, 0.95);
+        border-color: #c99bf2;
+        color: #5c328a;
+      }
+
+      .buff-chip--slowmo {
+        background: rgba(232, 250, 255, 0.95);
+        border-color: #82d1e5;
+        color: #1f6478;
+      }
+
+      /* Full-screen Lightning Bolt Overlay (score >= 120!) */
+      .storm-lightning {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0;
+        overflow: hidden;
+      }
+
+      .storm-flash {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 30%, #ffffff 0%, #f0e8ff 45%, rgba(162, 134, 245, 0.85) 100%);
+        opacity: 0;
+      }
+
+      .storm-bolt-svg {
+        position: absolute;
+        top: -2%;
+        left: 50%;
+        width: min(440px, 82vw);
+        height: 106%;
+        transform: translateX(-50%);
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+
+      .storm-lightning.is-striking {
+        opacity: 1;
+      }
+
+      .storm-lightning.is-striking .storm-flash {
+        animation: stormFlashSeq 920ms ease-out forwards;
+      }
+
+      .storm-lightning.is-striking .storm-bolt-svg {
+        animation: stormBoltSeq 920ms ease-out forwards;
+      }
+
+      @keyframes stormFlashSeq {
+        0% { opacity: 0; }
+        8% { opacity: 0.92; }
+        16% { opacity: 0.14; }
+        26% { opacity: 0.88; }
+        42% { opacity: 0.08; }
+        52% { opacity: 0.45; }
+        100% { opacity: 0; }
+      }
+
+      @keyframes stormBoltSeq {
+        0% { opacity: 0; transform: translateX(-50%) scaleY(0.2); transform-origin: top center; }
+        7% { opacity: 1; transform: translateX(-50%) scaleY(1.02); }
+        15% { opacity: 0.18; }
+        25% { opacity: 1; transform: translateX(-48%) scaleY(1); }
+        40% { opacity: 0.05; }
+        50% { opacity: 0.72; }
+        100% { opacity: 0; }
+      }
+
       .game-arena.is-shaking {
         animation: arenaShake 320ms ease-in-out;
       }
@@ -2104,6 +2284,24 @@
         }
       }
 
+      /* Static dreamy horizon clouds (zero animation cost, great depth!) */
+      .arena-clouds {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 18px;
+        width: 100%;
+        height: 76px;
+        pointer-events: none;
+        z-index: 1;
+        color: rgba(255, 255, 255, 0.68);
+        transition: color 360ms ease;
+      }
+
+      .game-arena.is-storm .arena-clouds {
+        color: rgba(165, 148, 214, 0.32);
+      }
+
       /* Soft grassy pastel ground stripe */
       .game-ground {
         position: absolute;
@@ -2111,10 +2309,27 @@
         right: 0;
         bottom: 0;
         height: 26px;
-        background: linear-gradient(180deg, rgba(188, 235, 215, 0.55) 0%, rgba(154, 219, 193, 0.78) 100%);
-        border-top: 2px solid rgba(255, 255, 255, 0.75);
+        background: linear-gradient(180deg, rgba(188, 235, 215, 0.72) 0%, rgba(146, 214, 186, 0.9) 100%);
+        border-top: 2px solid rgba(255, 255, 255, 0.88);
+        box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.55);
         pointer-events: none;
-        z-index: 1;
+        z-index: 2;
+      }
+
+      .game-arena.is-storm .game-ground {
+        background: linear-gradient(180deg, rgba(105, 92, 145, 0.85) 0%, rgba(65, 58, 96, 0.95) 100%);
+        border-top-color: rgba(214, 200, 255, 0.55);
+      }
+
+      .game-nudge {
+        margin: -4px 0 0;
+        font-size: 0.86rem;
+        font-weight: 800;
+        color: #6b43a8;
+      }
+
+      .game-nudge[hidden] {
+        display: none;
       }
 
       /* Active status toast inside arena (e.g. Fever / Slow-Mo / 21 pts!) */
@@ -2182,12 +2397,77 @@
           drop-shadow(0 10px 18px rgba(217, 95, 134, 0.45));
       }
 
+      /* Shield bubble & Magnet aura around player */
+      .player-shield,
+      .player-magnet {
+        position: absolute;
+        inset: -8px -14px -4px -14px;
+        border-radius: 50% 50% 44% 44%;
+        pointer-events: none;
+        opacity: 0;
+        transform: scale(0.88);
+        transition: opacity 220ms ease, transform 240ms var(--ease-bounce);
+      }
+
+      .player-shield {
+        border: 3px solid rgba(130, 232, 206, 0.92);
+        background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.55) 0%, rgba(162, 244, 222, 0.22) 55%, rgba(100, 212, 186, 0.3) 100%);
+        box-shadow: 0 0 18px rgba(120, 232, 205, 0.6), inset 0 0 12px rgba(255, 255, 255, 0.65);
+      }
+
+      .game-player.has-shield .player-shield {
+        opacity: 1;
+        transform: scale(1);
+        animation: shieldPulse 1.6s ease-in-out infinite;
+      }
+
+      .game-player.has-shield.is-shield-expiring .player-shield {
+        animation: shieldExpireBlink 340ms ease-in-out infinite alternate;
+      }
+
+      @keyframes shieldPulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+      }
+
+      @keyframes shieldExpireBlink {
+        from { opacity: 0.3; transform: scale(0.96); }
+        to { opacity: 1; transform: scale(1.04); }
+      }
+
+      .player-magnet {
+        inset: -14px -20px -6px -20px;
+        border: 2.5px dashed rgba(216, 152, 255, 0.85);
+        box-shadow: 0 0 16px rgba(202, 132, 255, 0.45);
+      }
+
+      .game-player.has-magnet .player-magnet {
+        opacity: 1;
+        transform: scale(1);
+        animation: magnetRing 1.4s linear infinite;
+      }
+
+      @keyframes magnetRing {
+        0% { transform: scale(0.95); opacity: 0.9; }
+        50% { transform: scale(1.08); opacity: 0.45; }
+        100% { transform: scale(0.95); opacity: 0.9; }
+      }
+
       .game-player.is-catch img {
         animation: playerCatch 220ms var(--ease-bounce);
       }
 
       .game-player.is-hurt img {
         animation: playerHurt 340ms ease;
+      }
+
+      .game-player.is-invuln {
+        animation: playerInvuln 180ms ease-in-out infinite alternate;
+      }
+
+      @keyframes playerInvuln {
+        from { opacity: 1; }
+        to { opacity: 0.42; }
       }
 
       @keyframes playerCatch {
@@ -2330,12 +2610,427 @@
         gap: 5px;
       }
 
+      .game-legend-icon {
+        width: 16px;
+        height: 16px;
+        flex: 0 0 auto;
+        vertical-align: middle;
+      }
+
+      /* Mini Missions & Rival Overtake Strip (60fps, compact) */
+      .game-mission-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 0 0 10px;
+        padding: 7px 12px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.78);
+        border: 1.5px solid rgba(255, 209, 220, 0.72);
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+      }
+
+      .game-mission-bar[hidden] {
+        display: none;
+      }
+
+      .mission-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--ink);
+      }
+
+      .mission-pill svg,
+      .rival-pill svg {
+        width: 15px;
+        height: 15px;
+        flex: 0 0 auto;
+      }
+
+      .mission-prog {
+        font-family: var(--font-round);
+        font-weight: 900;
+        color: var(--accent-rose-dark);
+      }
+
+      .rival-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.78rem;
+        color: #5c4986;
+      }
+
+      .rival-pill[hidden] {
+        display: none;
+      }
+
+      .rival-pill strong {
+        color: #6b43a8;
+      }
+
+      /* Grumpy Cloud Mini-Boss (200+) */
+      .game-boss {
+        position: absolute;
+        top: 26px;
+        left: 0;
+        width: 122px;
+        height: 82px;
+        z-index: 4;
+        pointer-events: none;
+        will-change: transform;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .game-boss[hidden] {
+        display: none;
+      }
+
+      .boss-bar-track {
+        width: 84px;
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(50, 34, 76, 0.55);
+        overflow: hidden;
+        margin-bottom: 2px;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+      }
+
+      .boss-bar-fill {
+        height: 100%;
+        width: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #ffe169 0%, #ff7fa3 100%);
+      }
+
+      .game-boss svg {
+        width: 118px;
+        height: 70px;
+      }
+
+      /* Unlockable Sticker Auras (lightweight, zero filter lag) */
+      .game-player.aura-1::before,
+      .game-player.aura-2::before,
+      .game-player.aura-3::before {
+        content: '';
+        position: absolute;
+        inset: 4px -6px 0 -6px;
+        border-radius: 50%;
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      .game-player.aura-1::before {
+        background: radial-gradient(circle, rgba(255, 180, 208, 0.52) 0%, transparent 72%);
+      }
+
+      .game-player.aura-2::before {
+        background: radial-gradient(circle, rgba(196, 168, 255, 0.62) 0%, rgba(255, 232, 130, 0.25) 55%, transparent 74%);
+      }
+
+      .game-player.aura-3::before {
+        background: radial-gradient(circle, rgba(255, 224, 102, 0.68) 0%, rgba(255, 158, 198, 0.35) 52%, transparent 76%);
+      }
+
+      .game-float-text--mint {
+        color: #1f8a68;
+      }
+
+      .lb-name-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .lb-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 18px;
+        height: 18px;
+        flex: 0 0 auto;
+      }
+
+      .lb-badge svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .inline-icon {
+        display: inline-block;
+        width: 1.05em;
+        height: 1.05em;
+        vertical-align: -0.18em;
+        flex: 0 0 auto;
+      }
+
       .game-final-score {
         margin: 0;
         font-family: var(--font-round);
         font-size: 1.08rem;
         font-weight: 800;
         color: var(--accent-rose-dark);
+      }
+
+      /* Game Over Score Submission Form */
+      .lb-submit-form {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        max-width: 420px;
+        margin-top: 2px;
+      }
+
+      .lb-submit-form[hidden] {
+        display: none;
+      }
+
+      .lb-name-input {
+        flex: 1 1 180px;
+        min-width: 160px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 2px solid #f4c6d7;
+        background: rgba(255, 255, 255, 0.94);
+        font-family: var(--font-body);
+        font-size: 0.94rem;
+        font-weight: 700;
+        color: var(--ink);
+        outline: none;
+        text-align: center;
+        transition: border-color 180ms ease, box-shadow 180ms ease;
+      }
+
+      .lb-name-input::placeholder {
+        color: var(--ink-muted);
+        font-weight: 600;
+      }
+
+      .lb-name-input:focus {
+        border-color: var(--accent-rose);
+        box-shadow: 0 0 0 4px rgba(255, 137, 174, 0.22);
+      }
+
+      .lb-submit-btn {
+        padding: 10px 18px;
+        font-size: 0.92rem;
+        background: linear-gradient(135deg, #c9c3f4 0%, #9b8fe8 100%);
+        color: #ffffff;
+        box-shadow: 0 8px 18px -8px rgba(125, 108, 209, 0.65);
+      }
+
+      .lb-submit-btn:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .lb-submit-status {
+        margin: 0;
+        font-size: 0.85rem;
+        font-weight: 700;
+        min-height: 1.2em;
+        color: var(--accent-rose-dark);
+      }
+
+      .lb-submit-status.is-success {
+        color: #2f8a62;
+      }
+
+      .lb-submit-status.is-error {
+        color: #c24163;
+      }
+
+      /* Top-10 Leaderboard Panel */
+      .leaderboard-panel {
+        margin-top: 18px;
+        background: rgba(255, 255, 255, 0.78);
+        border: 2px solid #ffffff;
+        border-radius: var(--radius-lg);
+        padding: 16px 18px 14px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 26px -18px rgba(145, 92, 120, 0.35);
+      }
+
+      .leaderboard-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+
+      .leaderboard-title-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .leaderboard-title {
+        margin: 0;
+        font-family: var(--font-round);
+        font-size: 1.08rem;
+        font-weight: 900;
+        color: var(--ink);
+      }
+
+      .leaderboard-refresh {
+        border: 1.5px solid #f2c6d7;
+        background: rgba(255, 255, 255, 0.9);
+        color: var(--ink-soft);
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background 180ms ease, transform 180ms ease, border-color 180ms ease;
+      }
+
+      .leaderboard-refresh:hover {
+        background: #fff1f6;
+        border-color: var(--accent-rose);
+        transform: translateY(-1px);
+      }
+
+      .leaderboard-refresh:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .leaderboard-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .leaderboard-row {
+        display: grid;
+        grid-template-columns: 34px 1fr auto auto;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 12px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.86);
+        border: 1.5px solid rgba(255, 209, 220, 0.55);
+        font-size: 0.92rem;
+        color: var(--ink);
+        transition: transform 160ms ease, border-color 160ms ease;
+      }
+
+      .leaderboard-row.rank-1 {
+        background: linear-gradient(135deg, #fff9d6 0%, #fff1f6 100%);
+        border-color: #f4d36e;
+      }
+
+      .leaderboard-row.rank-2 {
+        background: linear-gradient(135deg, #f3f3fc 0%, #ffffff 100%);
+        border-color: #cfcbe8;
+      }
+
+      .leaderboard-row.rank-3 {
+        background: linear-gradient(135deg, #fff0e6 0%, #fff7fa 100%);
+        border-color: #efc1a4;
+      }
+
+      .leaderboard-row.is-mine {
+        box-shadow: 0 0 0 2px rgba(255, 137, 174, 0.55);
+      }
+
+      .lb-rank {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-round);
+        font-size: 0.84rem;
+        font-weight: 900;
+        background: #fce8f0;
+        color: var(--accent-rose-dark);
+      }
+
+      .leaderboard-row.rank-1 .lb-rank {
+        background: linear-gradient(135deg, #ffe785 0%, #f5b942 100%);
+        color: #6b4300;
+      }
+
+      .leaderboard-row.rank-2 .lb-rank {
+        background: linear-gradient(135deg, #ececf7 0%, #c8c5de 100%);
+        color: #464166;
+      }
+
+      .leaderboard-row.rank-3 .lb-rank {
+        background: linear-gradient(135deg, #ffd7bc 0%, #e5a37e 100%);
+        color: #66351c;
+      }
+
+      .lb-name {
+        font-weight: 800;
+        color: var(--ink);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .lb-level {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+      }
+
+      .lb-score {
+        font-family: var(--font-round);
+        font-size: 0.96rem;
+        font-weight: 900;
+        color: var(--accent-rose-dark);
+        white-space: nowrap;
+      }
+
+      .leaderboard-message {
+        margin: 0;
+        padding: 14px 10px;
+        text-align: center;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+      }
+
+      @media (max-width: 480px) {
+        .game-overlay {
+          padding: 16px 14px;
+          gap: 10px;
+        }
+        .leaderboard-panel {
+          padding: 14px 12px 12px;
+        }
+        .leaderboard-row {
+          grid-template-columns: 30px 1fr auto;
+          gap: 8px;
+          padding: 7px 10px;
+        }
+        .lb-level {
+          display: none;
+        }
       }
 
       /* =====================================================================
@@ -3005,7 +3700,11 @@
       </div>
 
       <button type="button" id="intro-prompt-btn" class="intro-prompt">
-        بزن تا باز بشه ✨
+        بزن تا باز بشه
+        <svg class="inline-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2l2.1 6.4L20.5 10.5l-6.4 2.1L12 19l-2.1-6.4L3.5 10.5l6.4-2.1L12 2z" fill="#FFE169" stroke="#C8861E" stroke-width="1.4" stroke-linejoin="round"/>
+          <circle cx="19" cy="5" r="1.4" fill="#FF9CB5"/>
+        </svg>
       </button>
     </div>
 
@@ -3358,7 +4057,7 @@
                     <path d="M30 30c1.5-2.5 4.2-3.2 6.2-2.2" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
                   </svg>
                 </div>
-                <h3 class="gift-reveal-title">یک بغل گرمی و محبت 💗</h3>
+                <h3 class="gift-reveal-title">یک بغل گرمی و محبت <svg class="inline-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5S4 15.2 4 9.5C4 6.5 6.4 4.2 9.1 4.2c1.6 0 2.4.8 2.9 1.7.5-.9 1.3-1.7 2.9-1.7 2.7 0 5.1 2.3 5.1 5.3 0 5.7-8 11-8 11z" fill="#FF85AE" stroke="#B53B64" stroke-width="1.5" stroke-linejoin="round"/></svg></h3>
                 <p class="gift-reveal-msg">
                   هر جایی که می‌ری با خنده‌ها و حضور قشنگت، همه چیز لطیف‌تر و شادتر میشه.
                   هیچ‌وقت این خنده‌ی طلایی رو از دست نده!
@@ -3408,7 +4107,7 @@
                     />
                   </svg>
                 </div>
-                <h3 class="gift-reveal-title">فصل رویاهای بزرگ 🌙</h3>
+                <h3 class="gift-reveal-title">فصل رویاهای بزرگ <svg class="inline-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.8 3.6a8.6 8.6 0 105.6 13.7A7 7 0 0115.8 3.6z" fill="#FFE380" stroke="#C78A22" stroke-width="1.5" stroke-linejoin="round"/></svg></h3>
                 <p class="gift-reveal-msg">
                   فصل ۲۱ سالگی مال توئه؛ پر از ماجراجویی‌های تازه، شب‌های آروم، هدف‌های جسورانه و
                   لحظه‌هایی که مثل یک رویای شیرین هستن.
@@ -3457,7 +4156,7 @@
                     <path d="M36 40c2 2.2 6 2.2 8 0" stroke="#754257" stroke-width="2.2" stroke-linecap="round" />
                   </svg>
                 </div>
-                <h3 class="gift-reveal-title">کارت یک خوراکی خوشمزه 🧋</h3>
+                <h3 class="gift-reveal-title">کارت یک خوراکی خوشمزه <svg class="inline-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 3L12.7 8.5" stroke="#754257" stroke-width="1.8" stroke-linecap="round"/><path d="M6.5 8.5h11l-1.3 10.6a2.1 2.1 0 01-2.1 1.9H9.9a2.1 2.1 0 01-2.1-1.9L6.5 8.5z" fill="#FFE1D0" stroke="#754257" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.5 8.5h13" stroke="#754257" stroke-width="1.8" stroke-linecap="round"/><path d="M7.6 13h8.8l-.8 6a1.4 1.4 0 01-1.4 1.2H9.8a1.4 1.4 0 01-1.4-1.2L7.6 13z" fill="#F7C4CF"/></svg></h3>
                 <p class="gift-reveal-msg">
                   لاته یخی با کیک توت فرنگی دیجیتالی برای گینگیلی شدن دیتاهات
                 </p>
@@ -3502,7 +4201,7 @@
                     <circle cx="55" cy="28" r="3.5" fill="#bcebd7" stroke="#754257" stroke-width="2" />
                   </svg>
                 </div>
-                <h3 class="gift-reveal-title">ملکه‌ی تولد 👑</h3>
+                <h3 class="gift-reveal-title">ملکه‌ی تولد <svg class="inline-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 17.5L5.2 7.5l4.6 4.2L12 5.5l2.2 6.2 4.6-4.2 1.7 10a1.4 1.4 0 01-1.4 1.6H4.9a1.4 1.4 0 01-1.4-1.6z" fill="#FFE07A" stroke="#C78A22" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="14.5" r="1.2" fill="#FF7FA3"/></svg></h3>
                 <p class="gift-reveal-msg">
                   به سلامتی قدم گذاشتن توی ۲۱ سالگی با اعتمادبه‌نفس آروم، شادی بی‌حد و همه‌ی کسایی
                   که از ته دل دوستت دارن و تشویقت می‌کنن.
@@ -3662,32 +4361,167 @@
             <div class="fever-fill" id="fever-fill"></div>
           </div>
 
+          <div class="game-mission-bar" id="game-mission-bar" hidden>
+            <span class="mission-pill">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" fill="#FFF0F6" stroke="#D95F86" stroke-width="1.8"/>
+                <circle cx="12" cy="12" r="5" fill="#FFE0EB" stroke="#D95F86" stroke-width="1.5"/>
+                <circle cx="12" cy="12" r="2" fill="#FF6B93"/>
+              </svg>
+              <span id="mission-text">هدف: ۳ ستاره بگیر</span>
+              <span class="mission-prog" id="mission-prog">۰/۳</span>
+            </span>
+            <span class="rival-pill" id="rival-pill" hidden>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 18L9 8l4 5 4-7 2 12H5z" fill="#FFE07A" stroke="#C78A22" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+              <span id="rival-text">هدف بعدی</span>
+            </span>
+          </div>
+
           <div class="game-arena" id="game-arena" role="application" aria-label="مینی‌گیم بارون خوراکی و اکلیل">
+            <div class="game-buffs" id="game-buffs" aria-hidden="true">
+              <span class="buff-chip buff-chip--storm" id="buff-storm" hidden>
+                <svg viewBox="0 0 24 24" fill="none"><path d="M13 2L5 13h6l-1 9 9-12h-6l0-8z" fill="#FFE169" stroke="#C8861E" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                <span id="buff-storm-time">۱۸</span>
+              </span>
+              <span class="buff-chip buff-chip--shield" id="buff-shield" hidden>
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5.5c0 4.6-3 8.4-7 9.5-4-1.1-7-4.9-7-9.5V6l7-3z" fill="#9AF0D7" stroke="#2D7D67" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                <span id="buff-shield-time">۷</span>
+              </span>
+              <span class="buff-chip buff-chip--magnet" id="buff-magnet" hidden>
+                <svg viewBox="0 0 24 24" fill="none"><path d="M6 5v6a6 6 0 0012 0V5h-3.5v6a2.5 2.5 0 01-5 0V5H6z" fill="#F09AF7" stroke="#7A36A8" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                <span id="buff-magnet-time">۵</span>
+              </span>
+              <span class="buff-chip buff-chip--slowmo" id="buff-slowmo" hidden>
+                <svg viewBox="0 0 24 24" fill="none"><polygon points="12,3 20,9.5 16.5,20 7.5,20 4,9.5" fill="#BCEBD7" stroke="#2E788A" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                <span id="buff-slowmo-time">۴</span>
+              </span>
+            </div>
+            <div class="game-boss" id="game-boss" hidden aria-hidden="true">
+              <div class="boss-bar-track"><div class="boss-bar-fill" id="boss-bar-fill"></div></div>
+              <svg viewBox="0 0 120 70" fill="none">
+                <path d="M24 54h72c12 0 20-8.5 20-18.5 0-9.6-7.6-17.4-17.5-18.2C94.5 7 84.5 2 73 2c-10.2 0-19.2 5.4-23.8 13.6C45.8 14 41.9 13 38 13c-12 0-21.6 8.8-22 20C9 34.4 4 40 4 46.2 4 51.2 12 54 24 54z" fill="#5D4B82" stroke="#352652" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M38 29l15 7M82 29l-15 7" stroke="#FFF4B8" stroke-width="3.6" stroke-linecap="round"/>
+                <circle cx="46" cy="39" r="4.2" fill="#FFE169"/>
+                <circle cx="74" cy="39" r="4.2" fill="#FFE169"/>
+                <path d="M48 49c4-4 20-4 24 0" stroke="#FFB2CE" stroke-width="3" stroke-linecap="round"/>
+                <path d="M60 54l-5 10h6l-3 6 9-11h-6l3-5z" fill="#FFE169" stroke="#C8861E" stroke-width="1.2" stroke-linejoin="round"/>
+              </svg>
+            </div>
             <div class="game-toast" id="game-toast" role="status"></div>
             <div class="game-items-layer" id="game-items-layer"></div>
 
             <div class="game-player" id="game-player">
+              <div class="player-magnet" aria-hidden="true"></div>
+              <div class="player-shield" aria-hidden="true"></div>
               <img id="game-player-img" alt="فریماه در گل لاله" draggable="false" />
             </div>
 
+            <svg class="arena-clouds" viewBox="0 0 600 76" preserveAspectRatio="none" aria-hidden="true">
+              <path
+                d="M0 76V52c22 0 28-18 52-18 20 0 30 14 48 14 14 0 22-26 54-26 28 0 40 20 58 20 18 0 24-16 48-16 26 0 36 22 56 22 24 0 30-28 66-28 32 0 44 24 64 24 18 0 28-18 54-18 24 0 32 18 54 18 18 0 28-12 46-12v44H0z"
+                fill="currentColor"
+              />
+            </svg>
             <div class="game-ground" aria-hidden="true"></div>
 
             <div class="game-overlay" id="game-overlay">
               <h3 class="game-overlay-title" id="game-overlay-title">آماده‌ی چالش ۲۱ سالگی؟</h3>
               <p class="game-overlay-desc" id="game-overlay-desc">
-                سرعت هر مرحله بیشتر میشه! ۸ تا خوراکی پشت‌سرهم بگیر تا حالت انفجار اکلیل (×۲ امتیاز)
-                فعال بشه و از ابر و زنبور جاخالی بده.
+                بازی بی‌پایانه و تا وقتی جون داری ادامه داره! ۱۰ تا خوراکی پشت‌سرهم بگیر تا انفجار اکلیل (×۲ تا ×۳) فعال بشه؛ روی ۱۲۰ طوفان ۱۸ ثانیه‌ای میاد و از ۲۰۰ غول طوفان!
               </p>
               <div class="game-legend" aria-hidden="true">
-                <span class="game-legend-item">🧋 لاته (+۱)</span>
-                <span class="game-legend-item">🍰 کیک (+۲)</span>
-                <span class="game-legend-item">⭐ ستاره (+۳)</span>
-                <span class="game-legend-item">💎 آهسته‌ساز</span>
-                <span class="game-legend-item">⛈️ / 🐝 خطر!</span>
+                <span class="game-legend-item">
+                  <svg class="game-legend-icon" viewBox="0 0 24 24" fill="none"><path d="M14.5 3L12.7 8.5" stroke="#754257" stroke-width="1.9" stroke-linecap="round"/><path d="M6.5 8.5h11l-1.3 10.6a2.1 2.1 0 01-2.1 1.9H9.9a2.1 2.1 0 01-2.1-1.9L6.5 8.5z" fill="#FFE1D0" stroke="#754257" stroke-width="1.7" stroke-linejoin="round"/><path d="M5.5 8.5h13" stroke="#754257" stroke-width="1.9" stroke-linecap="round"/></svg>
+                  لاته (+۱)
+                </span>
+                <span class="game-legend-item">
+                  <svg class="game-legend-icon" viewBox="0 0 24 24" fill="none"><rect x="4" y="10.5" width="16" height="9.5" rx="3" fill="#FFD1DC" stroke="#754257" stroke-width="1.6"/><path d="M4 12.5c2 2.2 4 2.2 6 0s4 2.2 6 0 2.5 2 4 0" fill="#FFFFFF" stroke="#754257" stroke-width="1.4"/><circle cx="12" cy="7" r="2.7" fill="#FF6B93" stroke="#754257" stroke-width="1.5"/></svg>
+                  کیک (+۲)
+                </span>
+                <span class="game-legend-item">
+                  <svg class="game-legend-icon" viewBox="0 0 24 24" fill="none"><path d="M12 2.5l2.8 6 6.5.8-4.8 4.4 1.3 6.5L12 17l-5.8 3.2 1.3-6.5-4.8-4.4 6.5-.8L12 2.5z" fill="#FFF380" stroke="#C8861E" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                  ستاره (+۳)
+                </span>
+                <span class="game-legend-item">
+                  <svg class="game-legend-icon" viewBox="0 0 24 24" fill="none"><path d="M12 1.8l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.6 5.8 20.9 7 14l-5-4.9 6.9-1L12 1.8z" fill="#FFD94A" stroke="#FF6B93" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                  سوپراستار (+۴)
+                </span>
+                <span class="game-legend-item">
+                  <svg class="game-legend-icon" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5.5c0 4.6-3 8.4-7 9.5-4-1.1-7-4.9-7-9.5V6l7-3z" fill="#9AF0D7" stroke="#2D7D67" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                  سپر
+                </span>
+                <span class="game-legend-item">
+                  <svg class="game-legend-icon" viewBox="0 0 24 24" fill="none"><path d="M6 5v6a6 6 0 0012 0V5h-3.5v6a2.5 2.5 0 01-5 0V5H6z" fill="#F09AF7" stroke="#7A36A8" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                  آهن‌ربا
+                </span>
+                <span class="game-legend-item">
+                  <svg class="game-legend-icon" viewBox="0 0 24 24" fill="none"><rect x="4" y="9" width="16" height="11" rx="2.5" fill="#FFD1DC" stroke="#754257" stroke-width="1.6"/><path d="M12 9v11M4 13h16" stroke="#FF7FA3" stroke-width="2"/><path d="M12 9c-1.8-3-4.5-3.2-4.8-1.5S9.8 9 12 9zm0 0c1.8-3 4.5-3.2 4.8-1.5S14.2 9 12 9z" fill="#FFE07A" stroke="#C78A22" stroke-width="1.3"/></svg>
+                  سورپرایز
+                </span>
+                <span class="game-legend-item">
+                  <svg class="game-legend-icon" viewBox="0 0 24 24" fill="none"><polygon points="12,3 20,9.5 16.5,20 7.5,20 4,9.5" fill="#BCEBD7" stroke="#47876C" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                  آهسته‌ساز
+                </span>
+                <span class="game-legend-item">
+                  <svg class="game-legend-icon" viewBox="0 0 24 24" fill="none"><path d="M6 15h12a4.2 4.2 0 00.7-8.3A5.5 5.5 0 008.2 5.7 4.2 4.2 0 006 15z" fill="#8B83A1" stroke="#4F4666" stroke-width="1.5"/><path d="M13 14.5l-3 5h2.5l-1 3 4-5.5H13l1.5-2.5z" fill="#FFE169" stroke="#755A1F" stroke-width="1"/></svg>
+                  /
+                  <svg class="game-legend-icon" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="13.5" rx="7.5" ry="5.8" fill="#FFD95A" stroke="#4D3D5C" stroke-width="1.5"/><path d="M9.5 8.2v10.6M13.5 8v11" stroke="#4D3D5C" stroke-width="2"/><path d="M9.5 8C8 5.5 6 5.5 6 7.5M14.5 8c1.5-2.5 3.5-2.5 3.5-.5" stroke="#625478" stroke-width="1.4" stroke-linecap="round"/></svg>
+                  خطر!
+                </span>
+                <span class="game-legend-item">
+                  <svg class="game-legend-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13.5" r="7.5" fill="#FF9CB5" stroke="#754257" stroke-width="1.6"/><path d="M12 6c.6-2.2 2.4-3.2 4.5-2.8" stroke="#C8861E" stroke-width="1.8" stroke-linecap="round"/><path d="M16.5 3.2l1.2-1.8M18.2 4.2l1.8-.3" stroke="#FFE169" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  بمب اکلیل
+                </span>
+                <span class="game-legend-item">
+                  <svg class="game-legend-icon" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="13.5" rx="7.5" ry="5.8" fill="#FFE873" stroke="#C8861E" stroke-width="1.6"/><path d="M9.5 8.2v10.6M13.5 8v11" stroke="#A66510" stroke-width="1.9"/><path d="M18.5 3.5l.8 1.6 1.6.8-1.6.8-.8 1.6-.8-1.6-1.6-.8 1.6-.8.8-1.6z" fill="#FFF4B0" stroke="#C8861E" stroke-width="0.9"/></svg>
+                  زنبور طلایی (جاخالی +۳)
+                </span>
+                <span class="game-legend-item">
+                  <svg class="game-legend-icon" viewBox="0 0 24 24" fill="none"><path d="M13 2L5 13h6l-1 9 9-12h-6l0-8z" fill="#FFE169" stroke="#C8861E" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                  طوفان ۱۲۰+ / غول ۲۰۰+
+                </span>
               </div>
               <p class="game-final-score" id="game-final-score" hidden></p>
+              <p class="game-nudge" id="game-nudge" hidden></p>
+              <form class="lb-submit-form" id="lb-submit-form" hidden>
+                <input
+                  type="text"
+                  id="lb-name-input"
+                  class="lb-name-input"
+                  maxlength="24"
+                  placeholder="اسمت چیه؟ (برای جدول برترها)"
+                  autocomplete="nickname"
+                  aria-label="نام بازیکن برای ثبت رکورد"
+                />
+                <button type="submit" id="lb-submit-btn" class="bubbly-btn lb-submit-btn">
+                  ثبت رکورد
+                </button>
+              </form>
+              <p class="lb-submit-status" id="lb-submit-status" aria-live="polite" hidden></p>
               <button type="button" id="game-start-btn" class="bubbly-btn">شروع بازی</button>
             </div>
+          </div>
+
+          <!-- Top-10 Shared Leaderboard -->
+          <div class="leaderboard-panel" aria-labelledby="leaderboard-heading">
+            <div class="leaderboard-head">
+              <div class="leaderboard-title-wrap">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 4H17V9.5C17 12.26 14.76 14.5 12 14.5C9.24 14.5 7 12.26 7 9.5V4Z" fill="#FFE07A" stroke="#C78A22" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path d="M7 6H4.5C4.5 8.8 5.5 10.6 7.3 11.2M17 6H19.5C19.5 8.8 18.5 10.6 16.7 11.2" stroke="#C78A22" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M12 14.5V18M8.5 19.5H15.5" stroke="#C78A22" stroke-width="1.8" stroke-linecap="round"/>
+                  <circle cx="12" cy="8.5" r="1.4" fill="#FFF7CC"/>
+                </svg>
+                <h3 class="leaderboard-title" id="leaderboard-heading">جدول ۱۰ نفر برتر</h3>
+              </div>
+              <button type="button" id="leaderboard-refresh" class="leaderboard-refresh">
+                به‌روزرسانی
+              </button>
+            </div>
+            <p class="leaderboard-message" id="leaderboard-message">در حال گرفتن امتیازها...</p>
+            <ol class="leaderboard-list" id="leaderboard-list" hidden></ol>
           </div>
         </div>
       </section>
@@ -4155,6 +4989,22 @@
           const feverTrack = document.getElementById('fever-track');
           const feverFill = document.getElementById('fever-fill');
           const gameToast = document.getElementById('game-toast');
+          const stormOverlay = document.getElementById('storm-lightning');
+          const buffStorm = document.getElementById('buff-storm');
+          const buffStormTime = document.getElementById('buff-storm-time');
+          const buffShield = document.getElementById('buff-shield');
+          const buffShieldTime = document.getElementById('buff-shield-time');
+          const buffMagnet = document.getElementById('buff-magnet');
+          const buffMagnetTime = document.getElementById('buff-magnet-time');
+          const buffSlowmo = document.getElementById('buff-slowmo');
+          const buffSlowmoTime = document.getElementById('buff-slowmo-time');
+          const missionBar = document.getElementById('game-mission-bar');
+          const missionTextEl = document.getElementById('mission-text');
+          const missionProgEl = document.getElementById('mission-prog');
+          const rivalPill = document.getElementById('rival-pill');
+          const rivalTextEl = document.getElementById('rival-text');
+          const bossEl = document.getElementById('game-boss');
+          const bossBarFill = document.getElementById('boss-bar-fill');
 
           if (!arena || !itemsLayer || !playerEl || !startBtn) return;
 
@@ -4170,7 +5020,7 @@
           } catch (e) {}
           hudBest.textContent = toFaDigits(bestScore);
 
-          // Crisp inline SVG sprites for falling items
+          // Crisp inline SVG sprites for falling items (Safari-safe)
           function spriteSvg(type) {
             if (type === 'latte') {
               return (
@@ -4193,11 +5043,32 @@
                 '</svg>'
               );
             }
+            if (type === 'superstar') {
+              return (
+                '<svg viewBox="0 0 44 44" fill="none">' +
+                '<path d="M22 2l5.8 12.2 13.4 1.6-9.8 9.2 2.6 13.4L22 31.8 10 38.4l2.6-13.4-9.8-9.2 13.4-1.6L22 2z" fill="#ffd94a" stroke="#ff5c8a" stroke-width="2.6" stroke-linejoin="round"/>' +
+                '<path d="M22 9l3.1 6.6 7.3.9-5.3 5 1.4 7.2L22 25.1l-6.5 3.6 1.4-7.2-5.3-5 7.3-.9L22 9z" fill="#fffbe0"/>' +
+                '<circle cx="19" cy="21" r="1.7" fill="#754257"/><circle cx="25" cy="21" r="1.7" fill="#754257"/>' +
+                '</svg>'
+              );
+            }
             if (type === 'star') {
               return (
                 '<svg viewBox="0 0 44 44" fill="none">' +
                 '<path d="M22 4l5.2 11.4 12.3 1.4-9.1 8.4 2.4 12.3L22 31.3 11.2 37.5l2.4-12.3-9.1-8.4 12.3-1.4L22 4z" fill="#fff380" stroke="#c8861e" stroke-width="2.3" stroke-linejoin="round"/>' +
                 '<circle cx="18" cy="21" r="1.8" fill="#754257"/><circle cx="26" cy="21" r="1.8" fill="#754257"/>' +
+                '</svg>'
+              );
+            }
+            if (type === 'bomb') {
+              return (
+                '<svg viewBox="0 0 44 44" fill="none">' +
+                '<circle cx="22" cy="25" r="13.5" fill="#ff9cb5" stroke="#754257" stroke-width="2.4"/>' +
+                '<circle cx="17" cy="20" r="3.6" fill="rgba(255,255,255,0.65)"/>' +
+                '<rect x="17" y="9" width="10" height="5" rx="2" fill="#ffe07a" stroke="#754257" stroke-width="2"/>' +
+                '<path d="M22 9c1-3.5 3.6-5.2 7-4.8" stroke="#c8861e" stroke-width="2.5" stroke-linecap="round"/>' +
+                '<path d="M30 3l1.2 2.4 2.4 1.2-2.4 1.2L30 10.2l-1.2-2.4-2.4-1.2 2.4-1.2L30 3z" fill="#fff07a" stroke="#c8861e" stroke-width="1"/>' +
+                '<path d="M18 27l1.3 2.5 2.7.5-2 1.8.5 2.7-2.5-1.3-2.5 1.3.5-2.7-2-1.8 2.7-.5L18 27z" fill="#fff7b8"/>' +
                 '</svg>'
               );
             }
@@ -4210,11 +5081,59 @@
                 '</svg>'
               );
             }
+            if (type === 'shield') {
+              return (
+                '<svg viewBox="0 0 44 44" fill="none">' +
+                '<path d="M22 5l13 5.5v10.2c0 8.5-5.6 15.6-13 18.3-7.4-2.7-13-9.8-13-18.3V10.5L22 5z" fill="#a0f2db" stroke="#2d7d67" stroke-width="2.3" stroke-linejoin="round"/>' +
+                '<path d="M22 10.5l8.5 3.6v6.8c0 5.4-3.5 10-8.5 12-5-2-8.5-6.6-8.5-12v-6.8L22 10.5z" fill="#e8fff8"/>' +
+                '<path d="M17.5 22l3.2 3.2 6.5-6.8" stroke="#2d7d67" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '</svg>'
+              );
+            }
+            if (type === 'magnet') {
+              return (
+                '<svg viewBox="0 0 44 44" fill="none">' +
+                '<path d="M10 9v12a12 12 0 0024 0V9h-7v12a5 5 0 01-10 0V9h-7z" fill="#f09af7" stroke="#7a36a8" stroke-width="2.3" stroke-linejoin="round"/>' +
+                '<rect x="10" y="9" width="7" height="5.5" fill="#fff2f8" stroke="#7a36a8" stroke-width="2"/>' +
+                '<rect x="27" y="9" width="7" height="5.5" fill="#fff2f8" stroke="#7a36a8" stroke-width="2"/>' +
+                '</svg>'
+              );
+            }
+            if (type === 'gift') {
+              return (
+                '<svg viewBox="0 0 44 44" fill="none">' +
+                '<rect x="8" y="16" width="28" height="22" rx="4.5" fill="#ffd1dc" stroke="#754257" stroke-width="2.3"/>' +
+                '<rect x="6" y="12" width="32" height="7" rx="3" fill="#ff9cb5" stroke="#754257" stroke-width="2.1"/>' +
+                '<path d="M22 12v26" stroke="#ffe07a" stroke-width="4.5"/>' +
+                '<path d="M22 12c-3.5-6-9-6-9.5-2.5S17 12 22 12zm0 0c3.5-6 9-6 9.5-2.5S27 12 22 12z" fill="#ffe07a" stroke="#c78a22" stroke-width="2"/>' +
+                '</svg>'
+              );
+            }
             if (type === 'heart') {
               return (
                 '<svg viewBox="0 0 44 44" fill="none">' +
                 '<path d="M22 37S6 27 6 16.5C6 10.6 10.4 6.5 15.6 6.5c3 0 5.2 1.5 6.4 3.4 1.2-1.9 3.4-3.4 6.4-3.4C33.6 6.5 38 10.6 38 16.5 38 27 22 37 22 37z" fill="#ff9cb5" stroke="#b53b64" stroke-width="2.3" stroke-linejoin="round"/>' +
                 '<path d="M13 14c1.2-2.2 3.3-3 5-2.2" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>' +
+                '</svg>'
+              );
+            }
+            if (type === 'bolt') {
+              return (
+                '<svg viewBox="0 0 44 44" fill="none">' +
+                '<path d="M25 3L9 24h11l-3 17 18-23H24l1-15z" fill="#fff07a" stroke="#9b4fff" stroke-width="2.4" stroke-linejoin="round"/>' +
+                '<path d="M23.5 9L14 22h8.5l-2 10.5L31 19h-8.5l1-10z" fill="#ffffff"/>' +
+                '</svg>'
+              );
+            }
+            if (type === 'goldbee') {
+              return (
+                '<svg viewBox="0 0 44 44" fill="none">' +
+                '<ellipse cx="15" cy="14" rx="7" ry="5" transform="rotate(-24 15 14)" fill="#fffbe0" stroke="#c8861e" stroke-width="2"/>' +
+                '<ellipse cx="29" cy="14" rx="7" ry="5" transform="rotate(24 29 14)" fill="#fffbe0" stroke="#c8861e" stroke-width="2"/>' +
+                '<ellipse cx="22" cy="24" rx="13" ry="10.5" fill="#ffe873" stroke="#b56f0d" stroke-width="2.4"/>' +
+                '<path d="M16 15.5v17M22 14v20M28 15.5v17" stroke="#b56f0d" stroke-width="3"/>' +
+                '<circle cx="14" cy="22" r="2.1" fill="#6d3a08"/>' +
+                '<path d="M36 6l1.4 3 3 1.4-3 1.4L36 14.8l-1.4-3-3-1.4 3-1.4L36 6z" fill="#fff4a8" stroke="#c8861e" stroke-width="1"/>' +
                 '</svg>'
               );
             }
@@ -4257,6 +5176,105 @@
             playTone(880, 0.16, 0.55, 0.055);
           }
 
+          function playShieldPop() {
+            playTone(820, 0, 0.12, 0.065);
+            playTone(1140, 0.04, 0.18, 0.05);
+          }
+
+          function playMagnetChime() {
+            playTone(440, 0, 0.16, 0.05);
+            playTone(660, 0.06, 0.22, 0.05);
+            playTone(990, 0.12, 0.28, 0.05);
+          }
+
+          function playNearMiss() {
+            playTone(920, 0, 0.09, 0.045);
+            playTone(1240, 0.04, 0.12, 0.04);
+          }
+
+          function playBombChime() {
+            playTone(392, 0, 0.14, 0.065);
+            playTone(587.33, 0.05, 0.18, 0.06);
+            playTone(880, 0.1, 0.28, 0.065);
+            playTone(1174.66, 0.16, 0.36, 0.055);
+          }
+
+          function playMissionChime() {
+            playTone(587.33, 0, 0.14, 0.055);
+            playTone(783.99, 0.08, 0.18, 0.055);
+            playTone(1046.5, 0.16, 0.3, 0.06);
+          }
+
+          function playOvertakeChime() {
+            playTone(659.25, 0, 0.11, 0.055);
+            playTone(987.77, 0.07, 0.22, 0.06);
+          }
+
+          function playThunderStrike() {
+            try {
+              const ctx = ensureAudio();
+              if (!ctx) return;
+
+              // Crack + rumble noise buffer
+              const duration = 0.85;
+              const bufferSize = Math.floor(ctx.sampleRate * duration);
+              const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+              const data = buffer.getChannelData(0);
+              for (let i = 0; i < bufferSize; i++) {
+                const env = Math.pow(1 - i / bufferSize, 1.9);
+                data[i] = (Math.random() * 2 - 1) * env;
+              }
+              const src = ctx.createBufferSource();
+              src.buffer = buffer;
+
+              const filter = ctx.createBiquadFilter();
+              filter.type = 'lowpass';
+              filter.frequency.setValueAtTime(1600, ctx.currentTime);
+              filter.frequency.exponentialRampToValueAtTime(110, ctx.currentTime + duration);
+
+              const gain = ctx.createGain();
+              gain.gain.setValueAtTime(0.24, ctx.currentTime);
+              gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+
+              src.connect(filter);
+              filter.connect(gain);
+              gain.connect(ctx.destination);
+              src.start();
+              src.stop(ctx.currentTime + duration);
+
+              // Deep sub punch
+              const osc = ctx.createOscillator();
+              const oGain = ctx.createGain();
+              osc.type = 'sawtooth';
+              osc.frequency.setValueAtTime(135, ctx.currentTime);
+              osc.frequency.exponentialRampToValueAtTime(38, ctx.currentTime + 0.45);
+              oGain.gain.setValueAtTime(0.11, ctx.currentTime);
+              oGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+              osc.connect(oGain);
+              oGain.connect(ctx.destination);
+              osc.start();
+              osc.stop(ctx.currentTime + 0.46);
+            } catch (e) {}
+          }
+
+          function triggerFullPageLightning() {
+            if (stormOverlay) {
+              stormOverlay.classList.remove('is-striking');
+              void stormOverlay.offsetWidth;
+              stormOverlay.classList.add('is-striking');
+              window.setTimeout(function () {
+                stormOverlay.classList.remove('is-striking');
+              }, 960);
+            }
+            arena.classList.remove('is-flash');
+            void arena.offsetWidth;
+            arena.classList.add('is-flash');
+            window.setTimeout(function () {
+              arena.classList.remove('is-flash');
+            }, 480);
+            playThunderStrike();
+          }
+
           let running = false;
           let rafId = null;
           let lastTime = 0;
@@ -4265,10 +5283,61 @@
           let combo = 0;
           let level = 1;
           let feverTimer = 0;
+          const FEVER_DURATION = 4;
           let slowMoTimer = 0;
+          let magnetTimer = 0;
+          let shieldTimer = 0;
+          let invulnTimer = 0;
+          const SHIELD_DURATION = 7.5;
+          const STORM_DURATION = 18;
+          let stormActive = false;
+          let stormTimer = 0;
+          let postStormCalmTimer = 0;
+          let nextStormScore = 120;
+          let thunderTimer = 4.2;
           let spawnTimer = 0.55;
+          let lastTreatType = '';
+          let treatChainCount = 0;
+          let wavesSinceRescue = 0;
+          let waveQueue = [];
           let hit21 = false;
+          let unlockedTier = 0;
+          let roundStartBest = 0;
+          const gameNudgeEl = document.getElementById('game-nudge');
+          function haptic(ms) {
+            try {
+              if (navigator.vibrate) navigator.vibrate(ms);
+            } catch (e) {}
+          }
           let toastTimer = null;
+          let pendingThunders = [];
+
+          // Mini-Boss state (starts at 200+, repeats every +160 pts)
+          let bossActive = false;
+          let bossNextScore = 200;
+          let bossTimer = 0;
+          const BOSS_DURATION = 12;
+          let bossX = 80;
+          let bossDir = 1;
+          let bossAttackTimer = 1.05;
+
+          // Mini-Missions pool (snappy & rewarding)
+          const MISSIONS = [
+            { id: 'star3', label: '۳ تا ستاره بگیر', goal: 3, kind: 'star' },
+            { id: 'dodge12', label: '۱۲ ثانیه بدون ضربه', goal: 12, kind: 'survive' },
+            { id: 'nearmiss2', label: '۲ تا جاخالی حرفه‌ای', goal: 2, kind: 'nearmiss' },
+            { id: 'combo6', label: 'کمبوی ۶ بساز', goal: 6, kind: 'combo' },
+            { id: 'catch8', label: '۸ تا خوراکی بگیر', goal: 8, kind: 'catch' },
+            { id: 'latte3', label: '۳ تا لاته بگیر', goal: 3, kind: 'latte' },
+          ];
+          let currentMission = null;
+          let missionProgress = 0;
+          let lastMissionId = '';
+          let surviveAccum = 0;
+
+          // Rival overtake state (from Top-10 leaderboard)
+          let passedRivalScores = {};
+          let passedCrown = false;
 
           let arenaW = 360;
           let arenaH = 380;
@@ -4294,7 +5363,7 @@
             if (toastTimer) window.clearTimeout(toastTimer);
             toastTimer = window.setTimeout(function () {
               gameToast.classList.remove('is-visible');
-            }, 1900);
+            }, 2100);
           }
 
           function spawnFloatText(x, y, text, variant) {
@@ -4306,12 +5375,33 @@
             arena.appendChild(el);
             window.setTimeout(function () {
               el.remove();
-            }, 700);
+            }, 720);
+          }
+
+          function getLevelForScore(s) {
+            return 1 + Math.floor(s / 25);
+          }
+
+          function endStorm(awardBonus) {
+            if (!stormActive) return;
+            stormActive = false;
+            stormTimer = 0;
+            postStormCalmTimer = 3.5;
+            nextStormScore = Math.max(score + 110, 260);
+            pendingThunders.forEach(function (t) {
+              if (t.el) t.el.remove();
+            });
+            pendingThunders = [];
+            if (awardBonus && running) {
+              score += 6;
+              playMissionChime();
+              showToast('طوفان تموم شد! +۶ امتیاز بقا');
+            }
           }
 
           function getMultiplier() {
-            const base = combo >= 12 ? 4 : combo >= 7 ? 3 : combo >= 3 ? 2 : 1;
-            return feverTimer > 0 ? base * 2 : base;
+            if (feverTimer > 0) return combo >= 10 ? 3 : 2;
+            return combo >= 10 ? 2 : 1;
           }
 
           function updateHud() {
@@ -4323,12 +5413,22 @@
                 window.localStorage.setItem(BEST_KEY, String(bestScore));
               } catch (e) {}
             }
-            const nextLevel = 1 + Math.floor(score / 15);
+            const nextLevel = getLevelForScore(score);
             if (nextLevel > level) {
               level = nextLevel;
-              showToast('مرحله ' + toFaDigits(level) + '! سرعت بیشتر شد');
+              if (!stormActive) {
+                showToast('مرحله ' + toFaDigits(level) + '! ریتم تندتر شد');
+              }
               playGiftPopChime();
             }
+            if (!stormActive && !bossActive && score >= nextStormScore && running) {
+              stormActive = true;
+              stormTimer = STORM_DURATION;
+              thunderTimer = 3.4;
+              triggerFullPageLightning();
+              showToast('طوفان شروع شد! ۱۸ ثانیه دووم بیار (+۶)');
+            }
+
             hudLevel.textContent = toFaDigits(level);
             const mult = getMultiplier();
             hudCombo.textContent =
@@ -4343,14 +5443,67 @@
 
             if (feverTimer > 0) {
               feverTrack.classList.add('is-fever');
-              feverFill.style.width = Math.min(100, (feverTimer / 5.5) * 100) + '%';
+              feverFill.style.width = Math.min(100, (feverTimer / FEVER_DURATION) * 100) + '%';
             } else {
               feverTrack.classList.remove('is-fever');
-              feverFill.style.width = Math.min(100, ((combo % 8) / 8) * 100) + '%';
+              feverFill.style.width = Math.min(100, ((combo % 10) / 10) * 100) + '%';
             }
 
             arena.classList.toggle('is-fever', feverTimer > 0);
             arena.classList.toggle('is-slowmo', slowMoTimer > 0);
+            arena.classList.toggle('is-storm', stormActive);
+            playerEl.classList.toggle('has-shield', shieldTimer > 0);
+            playerEl.classList.toggle('is-shield-expiring', shieldTimer > 0 && shieldTimer <= 2.2);
+            playerEl.classList.toggle('has-magnet', magnetTimer > 0);
+            playerEl.classList.toggle('is-invuln', invulnTimer > 0);
+            playerEl.classList.toggle('aura-1', score >= 50 && score < 120);
+            playerEl.classList.toggle('aura-2', score >= 120 && score < 200);
+            playerEl.classList.toggle('aura-3', score >= 200);
+
+            if (running) {
+              if (unlockedTier < 1 && score >= 50) {
+                unlockedTier = 1;
+                showToast('هاله‌ی شکوفه باز شد!');
+                playMissionChime();
+              } else if (unlockedTier < 2 && score >= 120) {
+                unlockedTier = 2;
+              } else if (unlockedTier < 3 && score >= 200) {
+                unlockedTier = 3;
+                showToast('هاله‌ی تاج طلایی باز شد!');
+                playCelebrationChime();
+              }
+            }
+
+            if (!bossActive && !stormActive && postStormCalmTimer <= 0 && score >= bossNextScore && running) {
+              startBoss();
+            }
+            checkRivalOvertake();
+            updateMissionUi();
+
+            if (buffStorm) {
+              buffStorm.hidden = !stormActive;
+              if (buffStormTime && stormActive) {
+                buffStormTime.textContent = toFaDigits(Math.ceil(stormTimer));
+              }
+            }
+            if (buffShield) {
+              buffShield.hidden = shieldTimer <= 0;
+              if (buffShieldTime && shieldTimer > 0) {
+                buffShieldTime.textContent = toFaDigits(Math.ceil(shieldTimer));
+              }
+            }
+            if (buffMagnet) {
+              buffMagnet.hidden = magnetTimer <= 0;
+              if (buffMagnetTime && magnetTimer > 0) {
+                buffMagnetTime.textContent = toFaDigits(Math.ceil(magnetTimer));
+              }
+            }
+            if (buffSlowmo) {
+              buffSlowmo.hidden = slowMoTimer <= 0;
+              if (buffSlowmoTime && slowMoTimer > 0) {
+                buffSlowmoTime.textContent = toFaDigits(Math.ceil(slowMoTimer));
+              }
+            }
           }
 
           function clearItems() {
@@ -4358,30 +5511,265 @@
               it.el.remove();
             });
             items = [];
+            pendingThunders.forEach(function (t) {
+              if (t.el) t.el.remove();
+            });
+            pendingThunders = [];
+          }
+
+          function scheduleThunderbolt() {
+            const laneW = 44;
+            const margin = 20;
+            const x = margin + Math.random() * Math.max(20, arenaW - laneW - margin * 2);
+            const warnEl = document.createElement('div');
+            warnEl.className = 'thunder-warn';
+            warnEl.style.left = x + 'px';
+            arena.appendChild(warnEl);
+            playTone(760, 0, 0.14, 0.03);
+            pendingThunders.push({
+              x: x,
+              timer: 1.05,
+              el: warnEl,
+            });
+          }
+
+          function enqueueFairWave() {
+            const pick = Math.random();
+            if (pick < 0.36) {
+              // 3-star zigzag ribbon
+              const dir = Math.random() < 0.5 ? 1 : -1;
+              const start = dir === 1 ? 0.16 : 0.84;
+              waveQueue.push({ delay: 0.28, items: [{ type: 'star', ratio: start }] });
+              waveQueue.push({ delay: 0.28, items: [{ type: 'star', ratio: 0.5 }] });
+              waveQueue.push({ delay: 0.52, items: [{ type: 'star', ratio: start + dir * 0.68 }] });
+            } else if (pick < 0.7) {
+              // Open corridor: clouds on outer sides + juicy treat right in the middle
+              waveQueue.push({
+                delay: 0.62,
+                items: [
+                  { type: 'cloud', ratio: 0.12 },
+                  { type: Math.random() < 0.45 ? 'star' : 'cake', ratio: 0.5 },
+                  { type: 'cloud', ratio: 0.88 },
+                ],
+              });
+            } else {
+              // Classic symmetric double-bee sweep followed by a rewarding center treat
+              const beeType = level >= 2 && Math.random() < 0.22 ? 'goldbee' : 'bee';
+              waveQueue.push({
+                delay: 0.42,
+                items: [
+                  { type: beeType, ratio: 0.16 },
+                  { type: 'bee', ratio: 0.84 },
+                ],
+              });
+              waveQueue.push({
+                delay: 0.52,
+                items: [{ type: Math.random() < 0.4 ? 'star' : 'latte', ratio: 0.5 }],
+              });
+            }
           }
 
           function pickItemType() {
-            const hazardChance = Math.min(0.46, 0.24 + (level - 1) * 0.038);
+            const eff = Math.min(level - 1, 8);
+            const maxHazard = stormActive ? 0.46 : 0.44;
+            const hazardChance = Math.min(
+              maxHazard,
+              0.24 + eff * 0.028 + (stormActive ? 0.03 : 0)
+            );
             const r = Math.random();
             if (r < hazardChance) {
-              // Zigzagging bee unlocks heavily from level 2+
-              const beeProb = level >= 2 ? 0.42 : 0.22;
-              return Math.random() < beeProb ? 'bee' : 'cloud';
+              if (lives === 1) wavesSinceRescue += 1;
+              const beeProb = stormActive ? 0.44 : level >= 2 ? 0.41 : 0.3;
+              if (Math.random() < beeProb) {
+                return level >= 2 && Math.random() < 0.12 ? 'goldbee' : 'bee';
+              }
+              return 'cloud';
             }
+            // Smart 1-life pity guard: softly prevent long unfair droughts on last heart
+            if (lives === 1 && wavesSinceRescue >= 10 && Math.random() < 0.24) {
+              wavesSinceRescue = 0;
+              return shieldTimer <= 0 && Math.random() < 0.42 ? 'shield' : 'heart';
+            }
+            if (lives === 1) wavesSinceRescue += 1;
             const good = Math.random();
-            if (good < 0.05 && lives < 3) return 'heart';
-            if (good < 0.11) return 'slowmo';
-            if (good < 0.28) return 'star';
-            if (good < 0.58) return 'cake';
+            if (good < 0.03 && lives < 3) {
+              wavesSinceRescue = 0;
+              return 'heart';
+            }
+            if (good < 0.044 && shieldTimer <= 0) {
+              wavesSinceRescue = 0;
+              return 'shield';
+            }
+            if (good < 0.06 && magnetTimer <= 0) return 'magnet';
+            if (good < 0.078) return 'bomb';
+            if (good < 0.1) return 'gift';
+            if (good < 0.132) return 'slowmo';
+            if (good < 0.162) return 'superstar';
+            if (good < 0.275) return 'star';
+            if (good < 0.56) return 'cake';
             return 'latte';
           }
 
-          function spawnItem(forcedType, customXRatio) {
+          function pickMission() {
+            const choices = MISSIONS.filter(function (m) {
+              return m.id !== lastMissionId;
+            });
+            currentMission = choices[Math.floor(Math.random() * choices.length)] || MISSIONS[0];
+            lastMissionId = currentMission.id;
+            missionProgress = 0;
+            surviveAccum = 0;
+            updateMissionUi();
+          }
+
+          function updateMissionUi() {
+            if (!missionBar || !currentMission) return;
+            missionBar.hidden = !running && !bossActive && score === 0;
+            if (missionTextEl) missionTextEl.textContent = currentMission.label;
+            if (missionProgEl) {
+              missionProgEl.textContent =
+                toFaDigits(Math.min(currentMission.goal, Math.floor(missionProgress))) +
+                '/' +
+                toFaDigits(currentMission.goal);
+            }
+          }
+
+          function addMissionProgress(kind, val) {
+            if (!running || !currentMission || currentMission.kind !== kind) return;
+            if (kind === 'combo') {
+              missionProgress = Math.max(missionProgress, val);
+            } else {
+              missionProgress += val;
+            }
+            if (missionProgress >= currentMission.goal) {
+              score += 8;
+              playMissionChime();
+              showToast('مأموریت کامل شد! +۸ امتیاز جایزه');
+              const aRect = arena.getBoundingClientRect();
+              spawnConfettiBurst(aRect.left + playerX + playerW / 2, aRect.top + arenaH - 72, 16, 160);
+              pickMission();
+            } else {
+              updateMissionUi();
+            }
+          }
+
+          function getSortedRivals() {
+            const api = window.__farimahLeaderboard;
+            if (!api || typeof api.getEntries !== 'function') return [];
+            return api.getEntries().slice().sort(function (a, b) {
+              return a.score - b.score;
+            });
+          }
+
+          function checkRivalOvertake() {
+            if (!rivalPill || !rivalTextEl || !running) return;
+            const rivals = getSortedRivals();
+            if (!rivals.length) {
+              rivalPill.hidden = true;
+              return;
+            }
+            let nextRival = null;
+            for (let i = 0; i < rivals.length; i++) {
+              const r = rivals[i];
+              const key = r.id || r.name + '_' + r.score;
+              if (score > r.score && !passedRivalScores[key]) {
+                passedRivalScores[key] = true;
+                playOvertakeChime();
+                showToast('ایول! از «' + r.name + '» زدی جلو!');
+              }
+              if (r.score >= score && !nextRival) {
+                nextRival = r;
+              }
+            }
+            if (nextRival) {
+              rivalPill.hidden = false;
+              rivalTextEl.textContent = '';
+              rivalTextEl.appendChild(document.createTextNode('هدف: '));
+              const strong = document.createElement('strong');
+              strong.textContent = nextRival.name;
+              rivalTextEl.appendChild(strong);
+              rivalTextEl.appendChild(document.createTextNode(' (' + toFaDigits(nextRival.score) + ')'));
+            } else {
+              rivalPill.hidden = false;
+              rivalTextEl.textContent = 'رتبه ۱ جدول! رکورد بزن';
+              if (!passedCrown && rivals[rivals.length - 1] && score > rivals[rivals.length - 1].score) {
+                passedCrown = true;
+                playCelebrationChime();
+                showToast('نفر اول جدول شدی! فوق‌العاده‌ای!');
+              }
+            }
+          }
+
+          function startBoss() {
+            if (stormActive) {
+              endStorm(false);
+            }
+            bossActive = true;
+            bossTimer = BOSS_DURATION;
+            bossX = Math.max(10, (arenaW - 122) / 2);
+            bossDir = Math.random() < 0.5 ? -1 : 1;
+            bossAttackTimer = 1.05;
+            if (bossEl) {
+              bossEl.hidden = false;
+              bossEl.style.transform = 'translate3d(' + bossX.toFixed(1) + 'px, 0, 0)';
+            }
+            if (bossBarFill) bossBarFill.style.width = '100%';
+            showToast('غول طوفان اومد! ۱۲ ثانیه دووم بیار');
+            playThunderStrike();
+          }
+
+          function defeatBoss() {
+            bossActive = false;
+            bossNextScore += 160;
+            postStormCalmTimer = 4.5;
+            nextStormScore = Math.max(nextStormScore, score + 80);
+            if (bossEl) bossEl.hidden = true;
+            score += 15;
+            playCelebrationChime();
+            showToast('غول طوفان شکست خورد! +۱۵ و بارون ستاره');
+            const aRect = arena.getBoundingClientRect();
+            spawnConfettiBurst(aRect.left + bossX + 60, aRect.top + 60, 26, 200);
+            for (let s = 0; s < 4; s++) {
+              spawnItem('star', 0.14 + s * 0.24);
+            }
+            updateHud();
+          }
+
+          function triggerGlitterBomb(cx, cy) {
+            let cleared = 0;
+            const aRect = arena.getBoundingClientRect();
+            for (let i = items.length - 1; i >= 0; i--) {
+              const it = items[i];
+              if (it.type === 'cloud' || it.type === 'bee' || it.type === 'goldbee' || it.type === 'bolt') {
+                const ix = it.x + it.size / 2;
+                const iy = it.y + it.size / 2;
+                spawnFloatText(ix, iy, '+۱', 'gold');
+                spawnConfettiBurst(aRect.left + ix, aRect.top + iy, 5, 85);
+                it.el.remove();
+                items.splice(i, 1);
+                cleared += 1;
+              }
+            }
+            pendingThunders.forEach(function (t) {
+              if (t.el) t.el.remove();
+              cleared += 1;
+            });
+            pendingThunders = [];
+            const bonus = cleared > 0 ? cleared : 3;
+            score += bonus;
+            playBombChime();
+            spawnFloatText(cx, cy, 'بمب! +' + toFaDigits(bonus), 'gold');
+            showToast('بمب اکلیل! همه‌ی خطرها تبدیل به +' + toFaDigits(bonus) + ' امتیاز شد');
+            spawnConfettiBurst(aRect.left + cx, aRect.top + cy, 18, 170);
+          }
+
+          function spawnItem(forcedType, customXRatio, exactX) {
             const type = forcedType || pickItemType();
-            const size = 44;
+            const size = type === 'bolt' ? 46 : 44;
             const margin = 16;
             const xBase =
-              typeof customXRatio === 'number'
+              typeof exactX === 'number'
+                ? exactX
+                : typeof customXRatio === 'number'
                 ? margin + customXRatio * (arenaW - size - margin * 2)
                 : margin + Math.random() * Math.max(20, arenaW - size - margin * 2);
 
@@ -4390,50 +5778,132 @@
             el.innerHTML = spriteSvg(type);
             itemsLayer.appendChild(el);
 
-            const baseSpeed = 162 + (level - 1) * 26 + Math.random() * 48;
+            const eff = Math.min(level - 1, 8);
+            const stormBoost = stormActive ? 1.14 : 1;
+            const baseSpeed = (162 + eff * 18 + Math.random() * 38) * stormBoost;
             const speedMult =
-              type === 'star' ? 1.18 : type === 'bee' ? 1.08 : type === 'slowmo' ? 0.92 : 1;
+              type === 'bolt'
+                ? 1.95
+                : type === 'goldbee'
+                ? 1.18
+                : type === 'star'
+                ? 1.16
+                : type === 'superstar'
+                ? 1.12
+                : type === 'bee'
+                ? 1.08
+                : type === 'slowmo' || type === 'shield' || type === 'magnet'
+                ? 0.9
+                : 1;
 
             items.push({
               type: type,
               el: el,
               x: xBase,
               baseX: xBase,
-              y: -48,
+              y: type === 'bolt' ? -56 : -48,
               size: size,
               vy: baseSpeed * speedMult,
               phase: Math.random() * Math.PI * 2,
-              swayAmp: type === 'bee' ? 38 + Math.min(level * 4, 24) : 0,
-              swayFreq: type === 'bee' ? 3.8 + level * 0.25 : 0,
-              rot: (Math.random() - 0.5) * 14,
+              swayAmp:
+                type === 'goldbee'
+                  ? 40 + Math.min(eff * 4, 24)
+                  : type === 'bee'
+                  ? 34 + Math.min(eff * 4, 24)
+                  : 0,
+              swayFreq:
+                type === 'goldbee'
+                  ? 4.1 + eff * 0.25
+                  : type === 'bee'
+                  ? 3.5 + eff * 0.24
+                  : 0,
+              rot: type === 'bolt' ? 0 : (Math.random() - 0.5) * 14,
+              nearMissed: false,
             });
           }
 
           function endGame() {
             running = false;
+            bossActive = false;
+            if (bossEl) bossEl.hidden = true;
+            pendingThunders.forEach(function (t) {
+              if (t.el) t.el.remove();
+            });
+            pendingThunders = [];
+            playerEl.classList.remove('is-invuln');
             if (rafId) {
               cancelAnimationFrame(rafId);
               rafId = null;
             }
             overlayTitle.textContent = 'بازی تموم شد!';
             overlayDesc.textContent =
-              score >= 21
-                ? 'آفرین فریماه! بالای ۲۱ امتیاز گرفتی، یک دور دیگه رکوردت رو بزن!'
+              score >= 200
+                ? 'افسانه‌ای! به غول طوفان (۲۰۰+) رسیدی! رکوردت رو ثبت کن!'
+                : score >= 120
+                ? 'فوق‌العاده! به طوفان رعدوبرق (۱۲۰+) رسیدی! رکوردت رو ثبت کن!'
+                : score >= 21
+                ? 'آفرین فریماه! بالای ۲۱ امتیاز گرفتی، ببین می‌تونی به طوفان ۱۲۰ برسی؟'
                 : 'چالش سختی بود! یک دور دیگه امتحان کن تا ۲۱ امتیاز و بیشتر بگیری.';
             finalScoreEl.hidden = false;
             finalScoreEl.textContent =
               'امتیاز این دست: ' + toFaDigits(score) + '  ·  بهترین رکورد: ' + toFaDigits(bestScore);
+            if (gameNudgeEl) {
+              let nudge = '';
+              const rivals = getSortedRivals();
+              const nextAbove = rivals.find(function (r) {
+                return r.score > score;
+              });
+              if (score > roundStartBest && roundStartBest > 0) {
+                nudge = 'رکورد شخصی جدید! فوق‌العاده بازی کردی';
+              } else if (nextAbove && nextAbove.score - score <= 18) {
+                nudge =
+                  'فقط ' +
+                  toFaDigits(nextAbove.score - score) +
+                  ' امتیاز تا رد شدن از «' +
+                  nextAbove.name +
+                  '»!';
+              } else if (score < 120 && 120 - score <= 30) {
+                nudge = 'فقط ' + toFaDigits(120 - score) + ' امتیاز تا اولین طوفان هیجان‌انگیز!';
+              } else if (score >= 120 && score < 200) {
+                nudge = 'فقط ' + toFaDigits(200 - score) + ' امتیاز تا غول طوفان!';
+              }
+              gameNudgeEl.textContent = nudge;
+              gameNudgeEl.hidden = !nudge;
+            }
             startBtn.textContent = 'دوباره بازی کن';
             overlay.classList.remove('is-hidden');
             playGameBonk();
+            haptic(28);
+            if (window.__farimahLeaderboard && typeof window.__farimahLeaderboard.onGameOver === 'function') {
+              window.__farimahLeaderboard.onGameOver(score, level);
+            }
           }
 
           function hurtPlayer(cx, cy) {
             if (!running || lives <= 0) return;
+            if (shieldTimer > 0) {
+              shieldTimer = 0;
+              invulnTimer = 0.35;
+              playShieldPop();
+              spawnFloatText(cx, cy, 'سپر نجاتت داد!', 'gold');
+              const aRect = arena.getBoundingClientRect();
+              spawnConfettiBurst(aRect.left + cx, aRect.top + cy, 14, 150);
+              updateHud();
+              return;
+            }
+            if (invulnTimer > 0) return;
             lives -= 1;
+            invulnTimer = 0.45;
             combo = 0;
             feverTimer = 0;
+            lastTreatType = '';
+            treatChainCount = 0;
+            if (currentMission && currentMission.kind === 'survive') {
+              missionProgress = 0;
+              surviveAccum = 0;
+            }
             playGameBonk();
+            haptic(20);
             spawnFloatText(cx, cy, 'اوه! -۱ جون', 'bad');
 
             arena.classList.remove('is-shaking');
@@ -4453,22 +5923,138 @@
             }
           }
 
+          function openMysteryGift(cx, cy) {
+            const roll = Math.random();
+            if (shieldTimer <= 0 && roll < 0.14) {
+              shieldTimer = SHIELD_DURATION;
+              spawnFloatText(cx, cy, 'سپر ۷.۵ ثانیه!', 'gold');
+              showToast('هدیه سورپرایز: سپر حبابی (۷.۵ ثانیه)!');
+              playShieldPop();
+            } else if (magnetTimer <= 0 && roll < 0.27) {
+              magnetTimer = 5.5;
+              spawnFloatText(cx, cy, 'آهن‌ربا!', 'gold');
+              showToast('هدیه سورپرایز: آهن‌ربای اکلیلی!');
+              playMagnetChime();
+            } else if (roll < 0.43) {
+              triggerGlitterBomb(cx, cy);
+              return;
+            } else if (roll < 0.72) {
+              feverTimer = FEVER_DURATION;
+              const fMult = toFaDigits(getMultiplier());
+              spawnFloatText(cx, cy, 'اکلیل ×' + fMult + '!', 'gold');
+              showToast('هدیه سورپرایز: انفجار اکلیل ×' + fMult + ' (' + toFaDigits(FEVER_DURATION) + ' ثانیه)!');
+              playCelebrationChime();
+            } else {
+              score += 5;
+              spawnFloatText(cx, cy, '+۵', 'gold');
+              showToast('هدیه سورپرایز: +۵ امتیاز طلایی!');
+              playGiftPopChime();
+            }
+            const aRect = arena.getBoundingClientRect();
+            spawnConfettiBurst(aRect.left + cx, aRect.top + cy, 18, 175);
+          }
+
           function tick(now) {
             if (!running) return;
             const rawDt = Math.min((now - lastTime) / 1000, 0.05);
             lastTime = now;
 
-            if (feverTimer > 0) {
-              feverTimer = Math.max(0, feverTimer - rawDt);
+            if (feverTimer > 0) feverTimer = Math.max(0, feverTimer - rawDt);
+            if (slowMoTimer > 0) slowMoTimer = Math.max(0, slowMoTimer - rawDt);
+            if (magnetTimer > 0) magnetTimer = Math.max(0, magnetTimer - rawDt);
+            if (invulnTimer > 0) {
+              invulnTimer = Math.max(0, invulnTimer - rawDt);
+              if (invulnTimer === 0) playerEl.classList.remove('is-invuln');
             }
-            if (slowMoTimer > 0) {
-              slowMoTimer = Math.max(0, slowMoTimer - rawDt);
+            if (shieldTimer > 0) {
+              shieldTimer = Math.max(0, shieldTimer - rawDt);
+              if (shieldTimer === 0) {
+                showToast('زمان سپر تموم شد!');
+                updateHud();
+              }
             }
-            const timeScale = slowMoTimer > 0 ? 0.48 : 1;
+            if (stormActive) {
+              stormTimer = Math.max(0, stormTimer - rawDt);
+              if (stormTimer === 0) {
+                endStorm(true);
+                updateHud();
+              }
+            }
+            if (postStormCalmTimer > 0) {
+              postStormCalmTimer = Math.max(0, postStormCalmTimer - rawDt);
+              if (postStormCalmTimer === 0 && !bossActive && score >= bossNextScore) {
+                updateHud();
+              }
+            }
+
+            const timeScale = slowMoTimer > 0 ? 0.5 : 1;
             const dt = rawDt * timeScale;
 
+            // Survive mission timer
+            if (currentMission && currentMission.kind === 'survive') {
+              surviveAccum += rawDt;
+              if (surviveAccum >= 1) {
+                const whole = Math.floor(surviveAccum);
+                surviveAccum -= whole;
+                addMissionProgress('survive', whole);
+              }
+            }
+
+            // Mini-Boss glide & rhythmic attack
+            if (bossActive) {
+              bossTimer -= rawDt;
+              const bossEff = Math.min(Math.max(0, level - 6), 6);
+              bossX += bossDir * (118 + bossEff * 7) * dt;
+              const maxBossX = Math.max(10, arenaW - 122 - 10);
+              if (bossX <= 10) {
+                bossX = 10;
+                bossDir = 1;
+              } else if (bossX >= maxBossX) {
+                bossX = maxBossX;
+                bossDir = -1;
+              }
+              if (bossEl) {
+                bossEl.style.transform = 'translate3d(' + bossX.toFixed(1) + 'px, 0, 0)';
+              }
+              if (bossBarFill) {
+                bossBarFill.style.width = Math.max(0, (bossTimer / BOSS_DURATION) * 100) + '%';
+              }
+              bossAttackTimer -= rawDt;
+              if (bossAttackTimer <= 0) {
+                bossAttackTimer = 1.02;
+                const dropType = Math.random() < 0.52 ? 'bee' : 'cloud';
+                spawnItem(dropType, null, bossX + 38);
+                if (Math.random() < 0.28) scheduleThunderbolt();
+              }
+              if (bossTimer <= 0) {
+                defeatBoss();
+              }
+            }
+
+            // Storm thunderbolt scheduler (fair 18s storm, avoids double-wave overlap)
+            if (stormActive && !bossActive) {
+              thunderTimer -= rawDt;
+              if (thunderTimer <= 0 && waveQueue.length === 0) {
+                scheduleThunderbolt();
+                const tEff = Math.min(Math.max(0, level - 5), 6);
+                thunderTimer = Math.max(3.2, 4.6 - tEff * 0.2) + Math.random() * 1.4;
+              }
+            }
+
+            // Update pending thunderbolt warnings
+            for (let t = pendingThunders.length - 1; t >= 0; t--) {
+              const p = pendingThunders[t];
+              p.timer -= rawDt;
+              if (p.timer <= 0) {
+                if (p.el) p.el.remove();
+                spawnItem('bolt', null, p.x);
+                playTone(220, 0, 0.14, 0.05);
+                pendingThunders.splice(t, 1);
+              }
+            }
+
             // Keyboard movement
-            const keySpeed = 480;
+            const keySpeed = 500;
             if (keys.left) targetX -= keySpeed * rawDt;
             if (keys.right) targetX += keySpeed * rawDt;
             targetX = Math.max(0, Math.min(arenaW - playerW, targetX));
@@ -4479,37 +6065,101 @@
             playerEl.style.transform =
               'translate3d(' + playerX.toFixed(1) + 'px, 0, 0) rotate(' + playerTilt.toFixed(1) + 'deg)';
 
-            // Spawning wave logic
+            // Spawning wave logic (classic simple v1 rhythm + fair wave patterns + double-bee duos)
             spawnTimer -= rawDt;
             if (spawnTimer <= 0) {
-              spawnItem();
-              // Occasional double-drop from level 2+ (1 treat + 1 hazard separated!)
-              if (level >= 2 && Math.random() < Math.min(0.42, 0.14 + level * 0.04)) {
-                const leftSide = Math.random() < 0.5;
-                spawnItem(
-                  Math.random() < 0.55 ? 'cloud' : 'bee',
-                  leftSide ? 0.12 + Math.random() * 0.28 : 0.6 + Math.random() * 0.28
-                );
+              if (waveQueue.length > 0 && !bossActive) {
+                const beat = waveQueue.shift();
+                beat.items.forEach(function (spec) {
+                  spawnItem(spec.type, spec.ratio);
+                });
+                spawnTimer = beat.delay * (slowMoTimer > 0 ? 1.4 : 1);
+              } else if (!bossActive && Math.random() < 0.16) {
+                enqueueFairWave();
+                const beat = waveQueue.shift();
+                if (beat) {
+                  beat.items.forEach(function (spec) {
+                    spawnItem(spec.type, spec.ratio);
+                  });
+                  spawnTimer = beat.delay * (slowMoTimer > 0 ? 1.4 : 1);
+                }
+              } else {
+                const eff = Math.min(level - 1, 8);
+                const doubleChance = stormActive
+                  ? Math.min(0.42, 0.26 + eff * 0.022)
+                  : Math.min(0.38, 0.18 + eff * 0.028);
+                if (!bossActive && Math.random() < doubleChance) {
+                  if (Math.random() < 0.28) {
+                    spawnItem(level >= 2 && Math.random() < 0.18 ? 'goldbee' : 'bee', 0.12 + Math.random() * 0.2);
+                    spawnItem('bee', 0.68 + Math.random() * 0.2);
+                  } else {
+                    spawnItem();
+                    const leftSide = Math.random() < 0.5;
+                    const ratio = leftSide ? 0.1 + Math.random() * 0.26 : 0.64 + Math.random() * 0.26;
+                    const extraHazard =
+                      Math.random() < 0.52
+                        ? 'cloud'
+                        : level >= 2 && Math.random() < 0.12
+                        ? 'goldbee'
+                        : 'bee';
+                    spawnItem(extraHazard, ratio);
+                  }
+                } else {
+                  spawnItem();
+                }
+                const baseGap = Math.max(0.44, 0.9 - eff * 0.056);
+                const minGap = stormActive ? Math.max(0.42, baseGap * 0.9) : baseGap;
+                const bossSlow = bossActive ? 1.4 : 1;
+                spawnTimer =
+                  minGap * bossSlow * (slowMoTimer > 0 ? 1.45 : 1) +
+                  Math.random() * (stormActive ? 0.16 : 0.2);
               }
-              const minGap = Math.max(0.38, 0.92 - (level - 1) * 0.075);
-              spawnTimer = minGap * (slowMoTimer > 0 ? 1.45 : 1) + Math.random() * 0.22;
             }
 
-            // Player hitbox (generous for tulip bloom + hat, tighter on hazards so dodging feels fair!)
+            // Player hitbox
             const pTop = arenaH - 110;
             const pBottom = arenaH - 16;
             const pLeft = playerX + 10;
             const pRight = playerX + playerW - 10;
+            const pCenterX = playerX + playerW / 2;
+            const pCenterY = arenaH - 64;
 
             for (let i = items.length - 1; i >= 0; i--) {
               const it = items[i];
+              const isHazard =
+                it.type === 'cloud' ||
+                it.type === 'bee' ||
+                it.type === 'goldbee' ||
+                it.type === 'bolt';
+              const isMagnetable =
+                it.type === 'latte' ||
+                it.type === 'cake' ||
+                it.type === 'star' ||
+                it.type === 'superstar' ||
+                it.type === 'gift';
+
               it.y += it.vy * dt;
               it.phase += rawDt * it.swayFreq * timeScale;
+
               if (it.swayAmp > 0) {
                 it.x = Math.max(
                   6,
                   Math.min(arenaW - it.size - 6, it.baseX + Math.sin(it.phase) * it.swayAmp)
                 );
+              }
+
+              // Magnet pull for good treats
+              if (magnetTimer > 0 && isMagnetable) {
+                const ix = it.x + it.size / 2;
+                const iy = it.y + it.size / 2;
+                const mdx = pCenterX - ix;
+                const mdy = pCenterY - iy;
+                const dist = Math.hypot(mdx, mdy);
+                if (dist < 175 && dist > 1) {
+                  const pull = (1 - dist / 175) * 440 * rawDt;
+                  it.x += (mdx / dist) * pull;
+                  it.y += (mdy / dist) * pull * 0.55;
+                }
               }
 
               it.el.style.transform =
@@ -4518,10 +6168,9 @@
                 'px, ' +
                 it.y.toFixed(1) +
                 'px, 0) rotate(' +
-                (it.rot + Math.sin(it.phase * 1.4) * 8).toFixed(1) +
+                (it.type === 'bolt' ? 0 : it.rot + Math.sin(it.phase * 1.4) * 8).toFixed(1) +
                 'deg)';
 
-              const isHazard = it.type === 'cloud' || it.type === 'bee';
               const pad = isHazard ? 9 : 2;
               const ix1 = it.x + pad;
               const ix2 = it.x + it.size - pad;
@@ -4538,8 +6187,26 @@
 
                 if (isHazard) {
                   hurtPlayer(cx, cy);
+                } else if (it.type === 'shield') {
+                  shieldTimer = SHIELD_DURATION;
+                  showToast('سپر حبابی فعال شد! ۷.۵ ثانیه');
+                  spawnFloatText(cx, cy, 'سپر!', 'gold');
+                  playShieldPop();
+                  updateHud();
+                } else if (it.type === 'magnet') {
+                  magnetTimer = 5.5;
+                  showToast('آهن‌ربای اکلیلی فعال شد!');
+                  spawnFloatText(cx, cy, 'آهن‌ربا!', 'gold');
+                  playMagnetChime();
+                  updateHud();
+                } else if (it.type === 'bomb') {
+                  triggerGlitterBomb(cx, cy);
+                  updateHud();
+                } else if (it.type === 'gift') {
+                  openMysteryGift(cx, cy);
+                  updateHud();
                 } else if (it.type === 'slowmo') {
-                  slowMoTimer = 4.6;
+                  slowMoTimer = 4.5;
                   showToast('زمان آهسته شد! ۴.۵ ثانیه');
                   spawnFloatText(cx, cy, 'آهسته‌ساز', 'gold');
                   playSlowMoChime();
@@ -4549,28 +6216,40 @@
                     lives += 1;
                     spawnFloatText(cx, cy, '+۱ جون');
                   } else {
-                    score += 4;
-                    spawnFloatText(cx, cy, '+۴', 'gold');
+                    score += 2;
+                    spawnFloatText(cx, cy, '+۲', 'gold');
                   }
                   playGiftPopChime();
                   updateHud();
                 } else {
                   combo += 1;
-                  if (combo > 0 && combo % 8 === 0 && feverTimer <= 0) {
-                    feverTimer = 5.5;
-                    showToast('انفجار اکلیل! امتیاز ×۲');
+                  if (combo > 0 && combo % 10 === 0 && feverTimer <= 0) {
+                    feverTimer = FEVER_DURATION;
+                    showToast('انفجار اکلیل! امتیاز ×' + toFaDigits(getMultiplier()));
                     playCelebrationChime();
                   }
-                  const basePts = it.type === 'star' ? 3 : it.type === 'cake' ? 2 : 1;
+                  const basePts =
+                    it.type === 'superstar'
+                      ? 4
+                      : it.type === 'star'
+                      ? 3
+                      : it.type === 'cake'
+                      ? 2
+                      : 1;
                   const earned = basePts * getMultiplier();
                   score += earned;
                   spawnFloatText(
                     cx,
                     cy,
-                    '+' + toFaDigits(earned),
-                    it.type === 'star' || feverTimer > 0 ? 'gold' : ''
+                    (it.type === 'superstar' ? 'سوپر! +' : '+') + toFaDigits(earned),
+                    it.type === 'superstar' || it.type === 'star' || feverTimer > 0 ? 'gold' : ''
                   );
-                  playGameCatch(combo);
+                  if (it.type === 'superstar') {
+                    playMissionChime();
+                    haptic(14);
+                  } else {
+                    playGameCatch(combo);
+                  }
 
                   playerEl.classList.remove('is-catch');
                   void playerEl.offsetWidth;
@@ -4580,13 +6259,12 @@
                   void hudCombo.offsetWidth;
                   hudCombo.classList.add('is-pop');
 
-                  // Mini sparkle puff at catch location
                   const aRect = arena.getBoundingClientRect();
                   spawnConfettiBurst(
                     aRect.left + cx,
                     aRect.top + cy,
-                    it.type === 'star' ? 12 : 6,
-                    115
+                    it.type === 'superstar' ? 16 : it.type === 'star' ? 12 : 6,
+                    it.type === 'superstar' ? 145 : 115
                   );
 
                   if (!hit21 && score >= 21) {
@@ -4596,23 +6274,107 @@
                     spawnScreenCelebration();
                   }
 
+                  addMissionProgress('catch', 1);
+                  addMissionProgress('combo', combo);
+                  if (it.type === 'star' || it.type === 'superstar') addMissionProgress('star', 1);
+                  if (it.type === 'latte') addMissionProgress('latte', 1);
+
+                  // Same-item 3x chain bonus (superstar acts as a wildcard!)
+                  if (it.type === 'superstar' && lastTreatType) {
+                    treatChainCount += 1;
+                  } else if (it.type === 'latte' || it.type === 'cake' || it.type === 'star') {
+                    if (lastTreatType === it.type) {
+                      treatChainCount += 1;
+                    } else {
+                      lastTreatType = it.type;
+                      treatChainCount = 1;
+                    }
+                  }
+                  if (treatChainCount >= 3 && lastTreatType) {
+                    const chainLabel =
+                      lastTreatType === 'star'
+                        ? 'ستاره'
+                        : lastTreatType === 'cake'
+                        ? 'کیک'
+                        : 'لاته';
+                    score += 3;
+                    spawnFloatText(cx, cy - 22, 'زنجیره! +۳', 'gold');
+                    showToast('زنجیره‌ی ۳× ' + chainLabel + '! +۳ امتیاز');
+                    playMissionChime();
+                    haptic(12);
+                    treatChainCount = 0;
+                    lastTreatType = '';
+                  }
+
                   updateHud();
                 }
                 continue;
               }
 
-              // Missed item falls below ground
-              if (it.y > arenaH + 10) {
+              // Near-Miss detection (exciting close-call bonus! Golden Bee = +3!)
+              if (
+                isHazard &&
+                invulnTimer <= 0 &&
+                !it.nearMissed &&
+                iy2 >= pTop &&
+                iy1 <= pBottom
+              ) {
+                const gapLeft = pLeft - ix2;
+                const gapRight = ix1 - pRight;
+                const gap = Math.max(gapLeft, gapRight);
+                if (gap > 0 && gap <= 28) {
+                  it.nearMissed = true;
+                  const isGoldBee = it.type === 'goldbee';
+                  const nmBonus = isGoldBee ? 3 : stormActive ? 2 : 1;
+                  score += nmBonus;
+                  if (isGoldBee) {
+                    playMissionChime();
+                    haptic(14);
+                    const aRect = arena.getBoundingClientRect();
+                    spawnConfettiBurst(
+                      aRect.left + it.x + it.size / 2,
+                      aRect.top + it.y + it.size / 2,
+                      12,
+                      135
+                    );
+                  } else {
+                    playNearMiss();
+                  }
+                  spawnFloatText(
+                    it.x + it.size / 2,
+                    it.y + 8,
+                    (isGoldBee ? 'طلایی! +' : 'جاخالی! +') + toFaDigits(nmBonus),
+                    isGoldBee ? 'gold' : 'mint'
+                  );
+                  addMissionProgress('nearmiss', 1);
+                  updateHud();
+                }
+              }
+
+              // Missed item falls below ground (gifts are optional bonuses and don't break combo)
+              if (it.y > arenaH + 14) {
                 it.el.remove();
                 items.splice(i, 1);
-                if (!isHazard && it.type !== 'slowmo' && it.type !== 'heart' && combo > 0) {
-                  combo = 0;
-                  updateHud();
+                if (isMagnetable && it.type !== 'gift') {
+                  if (combo > 0) {
+                    combo = 0;
+                    updateHud();
+                  }
+                  if (it.type === 'latte' || it.type === 'cake' || it.type === 'star') {
+                    lastTreatType = '';
+                    treatChainCount = 0;
+                  }
                 }
               }
             }
 
-            if (feverTimer > 0 || slowMoTimer > 0) {
+            if (
+              feverTimer > 0 ||
+              slowMoTimer > 0 ||
+              magnetTimer > 0 ||
+              shieldTimer > 0 ||
+              stormActive
+            ) {
               updateHud();
             }
 
@@ -4623,6 +6385,11 @@
 
           function startGame() {
             clearItems();
+            waveQueue = [];
+            wavesSinceRescue = 0;
+            lastTreatType = '';
+            treatChainCount = 0;
+            playerEl.classList.remove('is-invuln');
             measureArena();
             score = 0;
             lives = 3;
@@ -4630,15 +6397,36 @@
             level = 1;
             feverTimer = 0;
             slowMoTimer = 0;
+            magnetTimer = 0;
+            shieldTimer = 0;
+            invulnTimer = 0;
+            stormActive = false;
+            stormTimer = 0;
+            postStormCalmTimer = 0;
+            nextStormScore = 120;
+            thunderTimer = 4.2;
+            bossActive = false;
+            bossNextScore = 200;
+            bossTimer = 0;
+            if (bossEl) bossEl.hidden = true;
+            passedRivalScores = {};
+            passedCrown = false;
             spawnTimer = 0.45;
             hit21 = false;
+            unlockedTier = 0;
+            roundStartBest = bestScore;
+            if (gameNudgeEl) gameNudgeEl.hidden = true;
             playerX = (arenaW - playerW) / 2;
             targetX = playerX;
             playerEl.style.transform = 'translate3d(' + playerX.toFixed(1) + 'px, 0, 0)';
             finalScoreEl.hidden = true;
+            if (window.__farimahLeaderboard && typeof window.__farimahLeaderboard.onGameStart === 'function') {
+              window.__farimahLeaderboard.onGameStart();
+            }
             overlay.classList.add('is-hidden');
-            updateHud();
             running = true;
+            pickMission();
+            updateHud();
             lastTime = performance.now();
             playGiftPopChime();
             rafId = requestAnimationFrame(tick);
@@ -4658,8 +6446,17 @@
             setTargetFromClientX(e.clientX);
           });
           window.addEventListener('keydown', function (e) {
+            if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
             if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = true;
             if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = true;
+            if (
+              !running &&
+              (e.key === 'Enter' || e.code === 'Space') &&
+              !overlay.classList.contains('is-hidden')
+            ) {
+              e.preventDefault();
+              startGame();
+            }
           });
           window.addEventListener('keyup', function (e) {
             if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
@@ -4770,5 +6567,427 @@
         initFloatingParticles();
       })();
     </script>
+
+    <!-- Shared Top-10 Leaderboard (Firebase Firestore CDN ESM — works standalone on GitHub Pages too) -->
+    <script type="module">
+      import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
+      import {
+        getFirestore,
+        collection,
+        doc,
+        getDoc,
+        getDocFromServer,
+        getDocs,
+        setDoc,
+        updateDoc,
+        query,
+        where,
+        orderBy,
+        limit,
+        serverTimestamp,
+      } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
+
+      const firebaseConfig = {
+        projectId: 'wired-button-0tpdm',
+        appId: '1:302659298339:web:332b7ca7d5d6544656bd96',
+        apiKey: 'AIzaSyA9-Qbihkcdz5Rukg_wNo_hbcviZQCCg0k',
+        authDomain: 'wired-button-0tpdm.firebaseapp.com',
+        firestoreDatabaseId: 'ai-studio-farimahs21stbirt-e37440a1-e1da-4382-a24e-aa57a56bea06',
+        storageBucket: 'wired-button-0tpdm.firebasestorage.app',
+        messagingSenderId: '302659298339',
+        measurementId: '',
+        oAuthClientId: '302659298339-ui0dmj9e44667dda85narov9l22usceg.apps.googleusercontent.com',
+        recaptchaSiteKey: '',
+      };
+
+      const OperationType = {
+        CREATE: 'create',
+        UPDATE: 'update',
+        DELETE: 'delete',
+        LIST: 'list',
+        GET: 'get',
+        WRITE: 'write',
+      };
+
+      const LEADERBOARD_COLLECTION = 'leaderboard';
+      const NAME_STORAGE_KEY = 'farimah_21_player_name';
+      const FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      function toFa(num) {
+        return String(num).replace(/\d/g, (d) => FA_DIGITS[Number(d)]);
+      }
+
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+
+      function handleFirestoreError(error, operationType, path) {
+        const errInfo = {
+          error: error instanceof Error ? error.message : String(error),
+          authInfo: {
+            userId: null,
+            email: null,
+            emailVerified: null,
+            isAnonymous: null,
+            tenantId: null,
+            providerInfo: [],
+          },
+          operationType,
+          path,
+        };
+        console.error('Firestore Error: ', JSON.stringify(errInfo));
+        throw new Error(JSON.stringify(errInfo));
+      }
+
+      async function testConnection() {
+        try {
+          await getDocFromServer(doc(db, 'test', 'connection'));
+        } catch (error) {
+          if (error instanceof Error && error.message.includes('the client is offline')) {
+            console.error('Please check your Firebase configuration.');
+          }
+        }
+      }
+      testConnection();
+
+      // UI Elements
+      const formEl = document.getElementById('lb-submit-form');
+      const nameInput = document.getElementById('lb-name-input');
+      const submitBtn = document.getElementById('lb-submit-btn');
+      const statusEl = document.getElementById('lb-submit-status');
+      const listEl = document.getElementById('leaderboard-list');
+      const msgEl = document.getElementById('leaderboard-message');
+      const refreshBtn = document.getElementById('leaderboard-refresh');
+
+      let lastRoundScore = 0;
+      let lastRoundLevel = 1;
+      let roundSubmitted = false;
+      let myLastEntryId = null;
+
+      try {
+        const savedName = localStorage.getItem(NAME_STORAGE_KEY);
+        if (savedName && nameInput) nameInput.value = savedName.slice(0, 24);
+      } catch (e) {}
+
+      function setStatus(text, kind) {
+        if (!statusEl) return;
+        statusEl.textContent = text;
+        statusEl.className = 'lb-submit-status' + (kind ? ' is-' + kind : '');
+        statusEl.hidden = !text;
+      }
+
+      let cachedEntries = [];
+
+      function createHonorBadge(score) {
+        if (score >= 200) {
+          const span = document.createElement('span');
+          span.className = 'lb-badge';
+          span.title = 'فاتح طوفان (۲۰۰+)';
+          span.innerHTML =
+            '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 17.5L5.2 7.5l4.6 4.2L12 5.5l2.2 6.2 4.6-4.2 1.7 10a1.4 1.4 0 01-1.4 1.6H4.9a1.4 1.4 0 01-1.4-1.6z" fill="#FFE07A" stroke="#C78A22" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+          return span;
+        }
+        if (score >= 120) {
+          const span = document.createElement('span');
+          span.className = 'lb-badge';
+          span.title = 'شکارچی رعد (۱۲۰+)';
+          span.innerHTML =
+            '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2L5 13h6l-1 9 9-12h-6l0-8z" fill="#FFE169" stroke="#8C5BE0" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+          return span;
+        }
+        if (score >= 50) {
+          const span = document.createElement('span');
+          span.className = 'lb-badge';
+          span.title = 'ستاره طلایی (۵۰+)';
+          span.innerHTML =
+            '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6-4.5-4.1 6-.7L12 3z" fill="#FF9CB5" stroke="#B53B64" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+          return span;
+        }
+        return null;
+      }
+
+      function renderLeaderboard(entries) {
+        if (!listEl || !msgEl) return;
+        listEl.innerHTML = '';
+
+        if (!entries.length) {
+          listEl.hidden = true;
+          msgEl.textContent = 'هنوز رکوردی ثبت نشده! اولین نفر باش که اسمت میره بالا!';
+          msgEl.hidden = false;
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        entries.forEach((entry, idx) => {
+          const rank = idx + 1;
+          const li = document.createElement('li');
+          li.className =
+            'leaderboard-row' +
+            (rank <= 3 ? ' rank-' + rank : '') +
+            (myLastEntryId && entry.id === myLastEntryId ? ' is-mine' : '');
+
+          const rankSpan = document.createElement('span');
+          rankSpan.className = 'lb-rank';
+          rankSpan.textContent = toFa(rank);
+
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'lb-name';
+          const badge = createHonorBadge(entry.score);
+          if (badge) nameSpan.appendChild(badge);
+          const nameTxt = document.createElement('span');
+          nameTxt.textContent = entry.name;
+          nameTxt.style.overflow = 'hidden';
+          nameTxt.style.textOverflow = 'ellipsis';
+          nameSpan.appendChild(nameTxt);
+
+          const levelSpan = document.createElement('span');
+          levelSpan.className = 'lb-level';
+          levelSpan.textContent = 'مرحله ' + toFa(entry.level);
+
+          const scoreSpan = document.createElement('span');
+          scoreSpan.className = 'lb-score';
+          scoreSpan.textContent = toFa(entry.score) + ' امتیاز';
+
+          li.appendChild(rankSpan);
+          li.appendChild(nameSpan);
+          li.appendChild(levelSpan);
+          li.appendChild(scoreSpan);
+          frag.appendChild(li);
+        });
+
+        listEl.appendChild(frag);
+        msgEl.hidden = true;
+        listEl.hidden = false;
+      }
+
+      function normalizePlayerName(name) {
+        return String(name || '')
+          .replace(/[\r\n]+/g, ' ')
+          .replace(/\u064a/g, '\u06cc') // Arabic yeh -> Persian yeh
+          .replace(/\u0643/g, '\u06a9') // Arabic kaf -> Persian kaf
+          .replace(/\u200c/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .toLowerCase();
+      }
+
+      async function computePlayerDocId(rawName) {
+        const norm = normalizePlayerName(rawName);
+        if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+          try {
+            const bytes = new TextEncoder().encode(norm);
+            const hashBuf = await window.crypto.subtle.digest('SHA-256', bytes);
+            const hashHex = Array.from(new Uint8Array(hashBuf))
+              .map((b) => b.toString(16).padStart(2, '0'))
+              .join('')
+              .slice(0, 28);
+            return 'p_' + hashHex;
+          } catch (_) {}
+        }
+        // Fallback deterministic FNV-1a pair
+        let h1 = 0x811c9dc5;
+        let h2 = 0x1000193;
+        for (let i = 0; i < norm.length; i++) {
+          const c = norm.charCodeAt(i);
+          h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+          h2 = Math.imul(h2 ^ (c + i), 0x01000193) >>> 0;
+        }
+        return 'p_' + h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+      }
+
+      function deduplicateEntries(entries) {
+        const byName = new Map();
+        entries.forEach((entry) => {
+          const key = normalizePlayerName(entry.name);
+          const prev = byName.get(key);
+          if (!prev || entry.score > prev.score) {
+            byName.set(key, entry);
+          }
+        });
+        return Array.from(byName.values())
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 10);
+      }
+
+      async function loadLeaderboard() {
+        if (!msgEl || !listEl) return;
+        if (refreshBtn) refreshBtn.disabled = true;
+        if (listEl.hidden) {
+          msgEl.textContent = 'در حال گرفتن امتیازها...';
+          msgEl.hidden = false;
+        }
+
+        try {
+          const q = query(
+            collection(db, LEADERBOARD_COLLECTION),
+            where('score', '>=', 1),
+            where('score', '<=', 9999),
+            orderBy('score', 'desc'),
+            limit(10)
+          );
+          const snap = await getDocs(q);
+          const rawEntries = snap.docs.map((d) => {
+            const data = d.data();
+            return {
+              id: d.id,
+              name: typeof data.name === 'string' ? data.name : 'بازیکن',
+              score: typeof data.score === 'number' ? data.score : 0,
+              level: typeof data.level === 'number' ? data.level : 1,
+            };
+          });
+          const entries = deduplicateEntries(rawEntries);
+          cachedEntries = entries;
+          renderLeaderboard(entries);
+        } catch (error) {
+          msgEl.textContent = 'فعلاً جدول در دسترس نیست. کمی بعد دوباره بزن.';
+          msgEl.hidden = false;
+          listEl.hidden = true;
+          try {
+            handleFirestoreError(error, OperationType.LIST, LEADERBOARD_COLLECTION);
+          } catch (_) {}
+        } finally {
+          if (refreshBtn) refreshBtn.disabled = false;
+        }
+      }
+
+      async function submitScore(rawName) {
+        const cleanName = rawName.replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 24);
+        if (!cleanName || !/\S/.test(cleanName)) {
+          setStatus('لطفاً یک نام کوتاه وارد کن!', 'error');
+          if (nameInput) nameInput.focus();
+          return;
+        }
+
+        const safeScore = Math.max(1, Math.min(9999, Math.floor(lastRoundScore)));
+        const safeLevel = Math.max(1, Math.min(99, Math.floor(lastRoundLevel)));
+
+        if (submitBtn) submitBtn.disabled = true;
+        setStatus('در حال بررسی و ثبت رکورد...', '');
+
+        try {
+          const playerDocId = await computePlayerDocId(cleanName);
+          const playerRef = doc(db, LEADERBOARD_COLLECTION, playerDocId);
+          const existingSnap = await getDoc(playerRef);
+
+          if (existingSnap.exists()) {
+            const prevData = existingSnap.data();
+            const prevScore = typeof prevData.score === 'number' ? prevData.score : 0;
+            if (safeScore <= prevScore) {
+              myLastEntryId = playerDocId;
+              roundSubmitted = true;
+              try {
+                localStorage.setItem(NAME_STORAGE_KEY, cleanName);
+              } catch (e) {}
+              if (formEl) formEl.hidden = true;
+              setStatus(
+                'رکورد قبلی «' + cleanName + '» (' + toFa(prevScore) + ') بالاتره! بیشتر تلاش کن',
+                'error'
+              );
+              await loadLeaderboard();
+              return;
+            }
+            await updateDoc(playerRef, {
+              name: cleanName,
+              score: safeScore,
+              level: safeLevel,
+              createdAt: serverTimestamp(),
+            });
+            myLastEntryId = playerDocId;
+            roundSubmitted = true;
+            try {
+              localStorage.setItem(NAME_STORAGE_KEY, cleanName);
+            } catch (e) {}
+            if (formEl) formEl.hidden = true;
+            setStatus(
+              'رکورد جدید «' + cleanName + '» ثبت شد! (' + toFa(prevScore) + ' ← ' + toFa(safeScore) + ')',
+              'success'
+            );
+            await loadLeaderboard();
+            return;
+          }
+
+          await setDoc(playerRef, {
+            name: cleanName,
+            score: safeScore,
+            level: safeLevel,
+            createdAt: serverTimestamp(),
+          });
+          myLastEntryId = playerDocId;
+          roundSubmitted = true;
+          try {
+            localStorage.setItem(NAME_STORAGE_KEY, cleanName);
+          } catch (e) {}
+          if (formEl) formEl.hidden = true;
+          setStatus('ایول ' + cleanName + '! رکوردت ثبت شد.', 'success');
+          await loadLeaderboard();
+        } catch (error) {
+          if (submitBtn) submitBtn.disabled = false;
+          setStatus('ثبت رکورد انجام نشد. اینترنت رو چک کن و دوباره بزن.', 'error');
+          try {
+            handleFirestoreError(error, OperationType.WRITE, LEADERBOARD_COLLECTION);
+          } catch (_) {}
+        }
+      }
+
+      if (formEl) {
+        formEl.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (roundSubmitted || lastRoundScore < 1) return;
+          submitScore(nameInput ? nameInput.value : '');
+        });
+      }
+
+      if (refreshBtn) {
+        refreshBtn.addEventListener('click', loadLeaderboard);
+      }
+
+      window.__farimahLeaderboard = {
+        getEntries() {
+          return cachedEntries.slice();
+        },
+        onGameStart() {
+          lastRoundScore = 0;
+          lastRoundLevel = 1;
+          roundSubmitted = false;
+          if (formEl) formEl.hidden = true;
+          if (submitBtn) submitBtn.disabled = false;
+          setStatus('', '');
+        },
+        onGameOver(score, level) {
+          lastRoundScore = Math.floor(Number(score) || 0);
+          lastRoundLevel = Math.max(1, Math.floor(Number(level) || 1));
+          roundSubmitted = false;
+          if (submitBtn) submitBtn.disabled = false;
+          if (lastRoundScore >= 1) {
+            if (formEl) formEl.hidden = false;
+            setStatus('اسمت رو بنویس تا توی جدول ۱۰ نفر برتر ثبت بشه!', '');
+          } else {
+            if (formEl) formEl.hidden = true;
+            setStatus('حداقل ۱ امتیاز بگیر تا بتونی اسمت رو ثبت کنی!', '');
+          }
+        },
+      };
+
+      loadLeaderboard();
+    </script>
+
+    <!-- Full-screen Lightning Bolt Overlay (triggers at 120+ points!) -->
+    <div id="storm-lightning" class="storm-lightning" aria-hidden="true">
+      <div class="storm-flash"></div>
+      <svg class="storm-bolt-svg" viewBox="0 0 360 760" fill="none" preserveAspectRatio="xMidYMin slice">
+        <path
+          d="M198 0 L134 210 L196 206 L122 418 L186 408 L108 760 L236 364 L168 372 L248 168 L182 174 L240 0 Z"
+          fill="#FFFDE6"
+          stroke="#FFE169"
+          stroke-width="6"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M148 265 L74 348 L120 356 M214 292 L292 382 L242 390 M140 480 L64 568"
+          stroke="#FFFDE6"
+          stroke-width="7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
   </body>
 </html>
