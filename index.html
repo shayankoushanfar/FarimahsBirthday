@@ -4383,7 +4383,7 @@
             <div class="game-buffs" id="game-buffs" aria-hidden="true">
               <span class="buff-chip buff-chip--storm" id="buff-storm" hidden>
                 <svg viewBox="0 0 24 24" fill="none"><path d="M13 2L5 13h6l-1 9 9-12h-6l0-8z" fill="#FFE169" stroke="#C8861E" stroke-width="1.6" stroke-linejoin="round"/></svg>
-                <span id="buff-storm-time">۱۸</span>
+                <span id="buff-storm-time">۸</span>
               </span>
               <span class="buff-chip buff-chip--shield" id="buff-shield" hidden>
                 <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5.5c0 4.6-3 8.4-7 9.5-4-1.1-7-4.9-7-9.5V6l7-3z" fill="#9AF0D7" stroke="#2D7D67" stroke-width="1.7" stroke-linejoin="round"/></svg>
@@ -4429,7 +4429,7 @@
             <div class="game-overlay" id="game-overlay">
               <h3 class="game-overlay-title" id="game-overlay-title">آماده‌ی چالش ۲۱ سالگی؟</h3>
               <p class="game-overlay-desc" id="game-overlay-desc">
-                بازی بی‌پایانه و تا وقتی جون داری ادامه داره! ۱۰ تا خوراکی پشت‌سرهم بگیر تا انفجار اکلیل (×۲ تا ×۳) فعال بشه؛ روی ۱۲۰ طوفان ۱۸ ثانیه‌ای میاد و از ۲۰۰ غول طوفان!
+                بازی بی‌پایانه و تا وقتی جون داری ادامه داره! ۱۰ تا خوراکی پشت‌سرهم بگیر تا انفجار اکلیل (×۲ تا ×۳) فعال بشه؛ روی ۱۲۰ طوفان ۸ ثانیه‌ای میاد و از ۲۰۰ غول طوفان!
               </p>
               <div class="game-legend" aria-hidden="true">
                 <span class="game-legend-item">
@@ -5289,7 +5289,7 @@
           let shieldTimer = 0;
           let invulnTimer = 0;
           const SHIELD_DURATION = 7.5;
-          const STORM_DURATION = 18;
+          const STORM_DURATION = 8;
           let stormActive = false;
           let stormTimer = 0;
           let postStormCalmTimer = 0;
@@ -5424,9 +5424,9 @@
             if (!stormActive && !bossActive && score >= nextStormScore && running) {
               stormActive = true;
               stormTimer = STORM_DURATION;
-              thunderTimer = 3.4;
+              thunderTimer = 2;
               triggerFullPageLightning();
-              showToast('طوفان شروع شد! ۱۸ ثانیه دووم بیار (+۶)');
+              showToast('طوفان شروع شد! ۸ ثانیه دووم بیار (+۶)');
             }
 
             hudLevel.textContent = toFaDigits(level);
@@ -6037,7 +6037,7 @@
               if (thunderTimer <= 0 && waveQueue.length === 0) {
                 scheduleThunderbolt();
                 const tEff = Math.min(Math.max(0, level - 5), 6);
-                thunderTimer = Math.max(3.2, 4.6 - tEff * 0.2) + Math.random() * 1.4;
+                thunderTimer = Math.max(2.4, 3.2 - tEff * 0.14) + Math.random() * 0.8;
               }
             }
 
