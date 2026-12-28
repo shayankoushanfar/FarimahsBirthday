@@ -5547,9 +5547,9 @@
               waveQueue.push({
                 delay: 0.62,
                 items: [
-                  { type: 'cloud', ratio: 0.12 },
+                  { type: 'cloud', ratio: 0.06 },
                   { type: Math.random() < 0.45 ? 'star' : 'cake', ratio: 0.5 },
-                  { type: 'cloud', ratio: 0.88 },
+                  { type: 'cloud', ratio: 0.94 },
                 ],
               });
             } else {
@@ -5558,8 +5558,8 @@
               waveQueue.push({
                 delay: 0.42,
                 items: [
-                  { type: beeType, ratio: 0.16 },
-                  { type: 'bee', ratio: 0.84 },
+                  { type: beeType, ratio: 0.06 },
+                  { type: 'bee', ratio: 0.94 },
                 ],
               });
               waveQueue.push({
@@ -5765,7 +5765,7 @@
           function spawnItem(forcedType, customXRatio, exactX) {
             const type = forcedType || pickItemType();
             const size = type === 'bolt' ? 46 : 44;
-            const margin = 16;
+            const margin = 14;
             const xBase =
               typeof exactX === 'number'
                 ? exactX
@@ -5807,9 +5807,9 @@
               phase: Math.random() * Math.PI * 2,
               swayAmp:
                 type === 'goldbee'
-                  ? 40 + Math.min(eff * 4, 24)
+                  ? Math.min(40 + Math.min(eff * 4, 24), arenaW * 0.09)
                   : type === 'bee'
-                  ? 34 + Math.min(eff * 4, 24)
+                  ? Math.min(34 + Math.min(eff * 4, 24), arenaW * 0.085)
                   : 0,
               swayFreq:
                 type === 'goldbee'
@@ -6090,12 +6090,12 @@
                   : Math.min(0.38, 0.18 + eff * 0.028);
                 if (!bossActive && Math.random() < doubleChance) {
                   if (Math.random() < 0.28) {
-                    spawnItem(level >= 2 && Math.random() < 0.18 ? 'goldbee' : 'bee', 0.12 + Math.random() * 0.2);
-                    spawnItem('bee', 0.68 + Math.random() * 0.2);
+                    spawnItem(level >= 2 && Math.random() < 0.18 ? 'goldbee' : 'bee', 0.03 + Math.random() * 0.09);
+                    spawnItem('bee', 0.88 + Math.random() * 0.09);
                   } else {
                     spawnItem();
                     const leftSide = Math.random() < 0.5;
-                    const ratio = leftSide ? 0.1 + Math.random() * 0.26 : 0.64 + Math.random() * 0.26;
+                    const ratio = leftSide ? 0.06 + Math.random() * 0.14 : 0.8 + Math.random() * 0.14;
                     const extraHazard =
                       Math.random() < 0.52
                         ? 'cloud'
@@ -6116,11 +6116,13 @@
               }
             }
 
-            // Player hitbox
+            // Player hitboxes (generous catch box, tight fair hazard dodge box)
             const pTop = arenaH - 110;
             const pBottom = arenaH - 16;
             const pLeft = playerX + 10;
             const pRight = playerX + playerW - 10;
+            const pHazLeft = playerX + 16;
+            const pHazRight = playerX + playerW - 16;
             const pCenterX = playerX + playerW / 2;
             const pCenterY = arenaH - 64;
 
@@ -6171,13 +6173,15 @@
                 (it.type === 'bolt' ? 0 : it.rot + Math.sin(it.phase * 1.4) * 8).toFixed(1) +
                 'deg)';
 
-              const pad = isHazard ? 9 : 2;
+              const pad = isHazard ? 10 : 2;
               const ix1 = it.x + pad;
               const ix2 = it.x + it.size - pad;
               const iy1 = it.y + pad;
               const iy2 = it.y + it.size - pad;
 
-              const hit = ix2 >= pLeft && ix1 <= pRight && iy2 >= pTop && iy1 <= pBottom;
+              const hitLeft = isHazard ? pHazLeft : pLeft;
+              const hitRight = isHazard ? pHazRight : pRight;
+              const hit = ix2 >= hitLeft && ix1 <= hitRight && iy2 >= pTop && iy1 <= pBottom;
 
               if (hit) {
                 const cx = it.x + it.size / 2;
@@ -6319,8 +6323,8 @@
                 iy2 >= pTop &&
                 iy1 <= pBottom
               ) {
-                const gapLeft = pLeft - ix2;
-                const gapRight = ix1 - pRight;
+                const gapLeft = pHazLeft - ix2;
+                const gapRight = ix1 - pHazRight;
                 const gap = Math.max(gapLeft, gapRight);
                 if (gap > 0 && gap <= 28) {
                   it.nearMissed = true;
