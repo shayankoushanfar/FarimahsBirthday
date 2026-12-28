@@ -2078,7 +2078,47 @@
         user-select: none;
         -webkit-user-select: none;
         cursor: ew-resize;
-        transition: box-shadow 260ms ease, filter 260ms ease;
+        transition: box-shadow 260ms ease, filter 260ms ease, border-color 480ms ease;
+      }
+
+      /* Endless Sky Themes (cycle every 100 pts; overridden by .is-storm) */
+      .game-arena.sky-1 {
+        background:
+          radial-gradient(circle at 22% 18%, rgba(255, 224, 178, 0.72) 0%, transparent 48%),
+          radial-gradient(circle at 80% 14%, rgba(255, 182, 193, 0.52) 0%, transparent 46%),
+          linear-gradient(180deg, #ffd1dc 0%, #ffe3c8 48%, #fff1d9 100%);
+        border-color: #ffe8d6;
+      }
+
+      .game-arena.sky-2 {
+        background:
+          radial-gradient(circle at 14% 16%, rgba(255, 250, 225, 0.85) 0 1.4px, transparent 2.2px),
+          radial-gradient(circle at 29% 10%, rgba(255, 250, 225, 0.75) 0 1.2px, transparent 2px),
+          radial-gradient(circle at 46% 22%, rgba(255, 240, 200, 0.8) 0 1.5px, transparent 2.3px),
+          radial-gradient(circle at 64% 12%, rgba(255, 250, 230, 0.85) 0 1.3px, transparent 2.1px),
+          radial-gradient(circle at 82% 20%, rgba(255, 246, 214, 0.8) 0 1.5px, transparent 2.3px),
+          radial-gradient(circle at 90% 34%, rgba(255, 250, 230, 0.65) 0 1.1px, transparent 1.9px),
+          radial-gradient(circle at 20% 32%, rgba(255, 244, 214, 0.7) 0 1.1px, transparent 1.9px),
+          radial-gradient(circle at 75% 8%, rgba(255, 226, 245, 0.45) 0%, transparent 42%),
+          linear-gradient(180deg, #322c5c 0%, #524585 48%, #8e6c9f 82%, #c994b8 100%);
+        border-color: #dfd2ff;
+      }
+
+      .game-arena.sky-3 {
+        background:
+          radial-gradient(circle at 18% 16%, rgba(168, 245, 230, 0.55) 0%, transparent 48%),
+          radial-gradient(circle at 78% 18%, rgba(226, 186, 255, 0.62) 0%, transparent 48%),
+          radial-gradient(circle at 52% 40%, rgba(255, 212, 240, 0.48) 0%, transparent 52%),
+          linear-gradient(180deg, #c9c3ff 0%, #e1d4ff 44%, #d3f3ec 100%);
+        border-color: #ece6ff;
+      }
+
+      .game-arena.is-record-chase {
+        border-color: #ffd86b;
+        box-shadow:
+          inset 0 0 26px rgba(255, 224, 128, 0.48),
+          0 0 0 3px rgba(255, 206, 86, 0.72),
+          0 14px 30px -14px rgba(217, 154, 24, 0.52);
       }
 
       .game-arena.is-fever {
@@ -2298,6 +2338,18 @@
         transition: color 360ms ease;
       }
 
+      .game-arena.sky-1 .arena-clouds {
+        color: rgba(255, 238, 224, 0.72);
+      }
+
+      .game-arena.sky-2 .arena-clouds {
+        color: rgba(188, 170, 228, 0.42);
+      }
+
+      .game-arena.sky-3 .arena-clouds {
+        color: rgba(244, 238, 255, 0.74);
+      }
+
       .game-arena.is-storm .arena-clouds {
         color: rgba(165, 148, 214, 0.32);
       }
@@ -2314,6 +2366,21 @@
         box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.55);
         pointer-events: none;
         z-index: 2;
+      }
+
+      .game-arena.sky-1 .game-ground {
+        background: linear-gradient(180deg, rgba(255, 214, 176, 0.82) 0%, rgba(235, 176, 152, 0.94) 100%);
+        border-top-color: rgba(255, 246, 232, 0.9);
+      }
+
+      .game-arena.sky-2 .game-ground {
+        background: linear-gradient(180deg, rgba(118, 102, 166, 0.88) 0%, rgba(74, 62, 118, 0.96) 100%);
+        border-top-color: rgba(226, 212, 255, 0.65);
+      }
+
+      .game-arena.sky-3 .game-ground {
+        background: linear-gradient(180deg, rgba(176, 232, 224, 0.82) 0%, rgba(154, 198, 218, 0.92) 100%);
+        border-top-color: rgba(246, 240, 255, 0.9);
       }
 
       .game-arena.is-storm .game-ground {
@@ -2357,6 +2424,39 @@
       .game-toast.is-visible {
         opacity: 1;
         transform: translateX(-50%) translateY(0) scale(1);
+      }
+
+      /* Compact golden pill shown when within 10 pts of a record/rival */
+      .chase-pill {
+        position: absolute;
+        top: 6px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 12px;
+        border-radius: var(--radius-pill);
+        background: rgba(255, 250, 224, 0.94);
+        border: 1.5px solid #ffd86b;
+        color: #8c5a00;
+        font-family: var(--font-round);
+        font-size: 0.76rem;
+        font-weight: 800;
+        white-space: nowrap;
+        box-shadow: 0 6px 14px -10px rgba(196, 134, 18, 0.55);
+        pointer-events: none;
+        z-index: 9;
+      }
+
+      .chase-pill[hidden] {
+        display: none;
+      }
+
+      .chase-pill svg {
+        width: 13px;
+        height: 13px;
+        flex-shrink: 0;
       }
 
       /* Player (Farimah's Tulip Cutout Sticker) */
@@ -4409,6 +4509,13 @@
                 <path d="M60 54l-5 10h6l-3 6 9-11h-6l3-5z" fill="#FFE169" stroke="#C8861E" stroke-width="1.2" stroke-linejoin="round"/>
               </svg>
             </div>
+            <div class="chase-pill" id="chase-pill" hidden aria-live="polite">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M3 18L5 7l5 4 2-6 2 6 5-4 2 11H3z" fill="#FFD84D" stroke="#B7791F" stroke-width="1.8" stroke-linejoin="round"/>
+                <circle cx="12" cy="14" r="1.4" fill="#FFF7D6"/>
+              </svg>
+              <span id="chase-text"></span>
+            </div>
             <div class="game-toast" id="game-toast" role="status"></div>
             <div class="game-items-layer" id="game-items-layer"></div>
 
@@ -4989,6 +5096,8 @@
           const feverTrack = document.getElementById('fever-track');
           const feverFill = document.getElementById('fever-fill');
           const gameToast = document.getElementById('game-toast');
+          const chasePill = document.getElementById('chase-pill');
+          const chaseTextEl = document.getElementById('chase-text');
           const stormOverlay = document.getElementById('storm-lightning');
           const buffStorm = document.getElementById('buff-storm');
           const buffStormTime = document.getElementById('buff-storm-time');
@@ -5303,6 +5412,9 @@
           let hit21 = false;
           let unlockedTier = 0;
           let roundStartBest = 0;
+          let celebratedPersonalBest = false;
+          let stormTookHit = false;
+          let bossTookHit = false;
           const gameNudgeEl = document.getElementById('game-nudge');
           function haptic(ms) {
             try {
@@ -5394,8 +5506,18 @@
             pendingThunders = [];
             if (awardBonus && running) {
               score += 6;
-              playMissionChime();
-              showToast('طوفان تموم شد! +۶ امتیاز بقا');
+              if (!stormTookHit) {
+                score += 4;
+                playCelebrationChime();
+                const aRect = arena.getBoundingClientRect();
+                const px = playerX + playerW / 2;
+                spawnFloatText(px, arenaH - 122, 'پرفکت! +۴', 'gold');
+                spawnConfettiBurst(aRect.left + px, aRect.top + arenaH - 96, 20, 175, 'star');
+                showToast('پرفکت! طوفان بدون ضربه (+۱۰ مجموع)');
+              } else {
+                playMissionChime();
+                showToast('طوفان تموم شد! +۶ امتیاز بقا');
+              }
             }
           }
 
@@ -5424,6 +5546,7 @@
             if (!stormActive && !bossActive && score >= nextStormScore && running) {
               stormActive = true;
               stormTimer = STORM_DURATION;
+              stormTookHit = false;
               thunderTimer = 2;
               triggerFullPageLightning();
               showToast('طوفان شروع شد! ۸ ثانیه دووم بیار (+۶)');
@@ -5449,6 +5572,10 @@
               feverFill.style.width = Math.min(100, ((combo % 10) / 10) * 100) + '%';
             }
 
+            const skyPhase = Math.floor(score / 100) % 4;
+            arena.classList.toggle('sky-1', skyPhase === 1);
+            arena.classList.toggle('sky-2', skyPhase === 2);
+            arena.classList.toggle('sky-3', skyPhase === 3);
             arena.classList.toggle('is-fever', feverTimer > 0);
             arena.classList.toggle('is-slowmo', slowMoTimer > 0);
             arena.classList.toggle('is-storm', stormActive);
@@ -5472,6 +5599,44 @@
                 showToast('هاله‌ی تاج طلایی باز شد!');
                 playCelebrationChime();
               }
+            }
+
+            if (running && roundStartBest > 0 && score > roundStartBest && !celebratedPersonalBest) {
+              celebratedPersonalBest = true;
+              playCelebrationChime();
+              spawnScreenCelebration();
+              showToast('رکورد شخصیت شکست! فوق‌العاده‌ای!');
+              haptic(18);
+            }
+
+            if (chasePill && chaseTextEl) {
+              let chaseDist = Infinity;
+              let chaseLabel = '';
+              if (running) {
+                if (roundStartBest > 0 && score <= roundStartBest) {
+                  const dBest = roundStartBest - score;
+                  if (dBest > 0 && dBest <= 10) {
+                    chaseDist = dBest;
+                    chaseLabel = 'فقط ' + toFaDigits(dBest) + ' امتیاز تا رکورد!';
+                  }
+                }
+                const rivalsForChase = getSortedRivals();
+                for (let i = 0; i < rivalsForChase.length; i++) {
+                  const r = rivalsForChase[i];
+                  if (r.score > score) {
+                    const dRival = r.score - score;
+                    if (dRival > 0 && dRival <= 10 && dRival < chaseDist) {
+                      chaseDist = dRival;
+                      chaseLabel = 'فقط ' + toFaDigits(dRival) + ' امتیاز تا «' + r.name + '»!';
+                    }
+                    break;
+                  }
+                }
+              }
+              const isChasing = running && chaseDist > 0 && chaseDist <= 10 && !!chaseLabel;
+              arena.classList.toggle('is-record-chase', isChasing);
+              chasePill.hidden = !isChasing;
+              if (isChasing) chaseTextEl.textContent = chaseLabel;
             }
 
             if (!bossActive && !stormActive && postStormCalmTimer <= 0 && score >= bossNextScore && running) {
@@ -5705,6 +5870,7 @@
             }
             bossActive = true;
             bossTimer = BOSS_DURATION;
+            bossTookHit = false;
             bossX = Math.max(10, (arenaW - 122) / 2);
             bossDir = Math.random() < 0.5 ? -1 : 1;
             bossAttackTimer = 1.05;
@@ -5724,10 +5890,18 @@
             nextStormScore = Math.max(nextStormScore, score + 80);
             if (bossEl) bossEl.hidden = true;
             score += 15;
-            playCelebrationChime();
-            showToast('غول طوفان شکست خورد! +۱۵ و بارون ستاره');
             const aRect = arena.getBoundingClientRect();
+            playCelebrationChime();
             spawnConfettiBurst(aRect.left + bossX + 60, aRect.top + 60, 26, 200);
+            if (!bossTookHit) {
+              score += 4;
+              const px = playerX + playerW / 2;
+              spawnFloatText(px, arenaH - 122, 'پرفکت! +۴', 'gold');
+              spawnConfettiBurst(aRect.left + px, aRect.top + arenaH - 96, 18, 180, 'star');
+              showToast('پرفکت! غول طوفان بدون ضربه (+۱۹ مجموع)');
+            } else {
+              showToast('غول طوفان شکست خورد! +۱۵ و بارون ستاره');
+            }
             for (let s = 0; s < 4; s++) {
               spawnItem('star', 0.14 + s * 0.24);
             }
@@ -5825,7 +5999,11 @@
           function endGame() {
             running = false;
             bossActive = false;
+            stormTookHit = false;
+            bossTookHit = false;
             if (bossEl) bossEl.hidden = true;
+            if (chasePill) chasePill.hidden = true;
+            arena.classList.remove('is-record-chase');
             pendingThunders.forEach(function (t) {
               if (t.el) t.el.remove();
             });
@@ -5892,6 +6070,8 @@
               return;
             }
             if (invulnTimer > 0) return;
+            if (stormActive) stormTookHit = true;
+            if (bossActive) bossTookHit = true;
             lives -= 1;
             invulnTimer = 0.45;
             combo = 0;
@@ -6406,19 +6586,24 @@
             invulnTimer = 0;
             stormActive = false;
             stormTimer = 0;
+            stormTookHit = false;
             postStormCalmTimer = 0;
             nextStormScore = 120;
             thunderTimer = 4.2;
             bossActive = false;
             bossNextScore = 200;
             bossTimer = 0;
+            bossTookHit = false;
             if (bossEl) bossEl.hidden = true;
+            if (chasePill) chasePill.hidden = true;
+            arena.classList.remove('is-record-chase', 'sky-1', 'sky-2', 'sky-3');
             passedRivalScores = {};
             passedCrown = false;
             spawnTimer = 0.45;
             hit21 = false;
             unlockedTier = 0;
             roundStartBest = bestScore;
+            celebratedPersonalBest = false;
             if (gameNudgeEl) gameNudgeEl.hidden = true;
             playerX = (arenaW - playerW) / 2;
             targetX = playerX;
