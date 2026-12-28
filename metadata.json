@@ -1,0 +1,6 @@
+{
+  "name": "Farimah's 21st Birthday Catalog",
+  "description": "A magical, kawaii pastel interactive birthday catalog celebrating Farimah's 21st birthday with an animated cake, mystery gift boxes, floating particles, and a frosted glass wish card.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
