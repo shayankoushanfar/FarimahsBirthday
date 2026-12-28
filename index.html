@@ -1805,7 +1805,7 @@
       }
 
       .card-signoff {
-        margin: 22px 0 26px;
+        margin: 22px 0 0;
         font-family: var(--font-round);
         font-size: 1.1rem;
         font-weight: 800;
@@ -3134,7 +3134,250 @@
       }
 
       /* =====================================================================
-         12. FOOTER
+         12. BIRTHDAY MESSAGES WALL (GUESTBOOK)
+         ===================================================================== */
+      .guestbook-shell {
+        max-width: 760px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .guestbook-card {
+        background: rgba(255, 255, 255, 0.82);
+        border: 2px solid #ffffff;
+        border-radius: var(--radius-xl);
+        padding: 22px 20px 20px;
+        box-shadow:
+          0 16px 34px -22px rgba(175, 110, 140, 0.42),
+          inset 0 2px 10px rgba(255, 255, 255, 0.9);
+      }
+
+      .gb-form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .gb-field-label {
+        display: block;
+        font-size: 0.84rem;
+        font-weight: 800;
+        color: var(--ink-soft);
+        margin-bottom: 5px;
+      }
+
+      .gb-input,
+      .gb-textarea {
+        width: 100%;
+        border: 2px solid #f4c6d7;
+        background: rgba(255, 255, 255, 0.96);
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--ink);
+        outline: none;
+        transition: border-color 180ms ease, box-shadow 180ms ease;
+      }
+
+      .gb-input {
+        padding: 11px 16px;
+        border-radius: 999px;
+      }
+
+      .gb-textarea {
+        padding: 12px 16px;
+        border-radius: 20px;
+        resize: vertical;
+        min-height: 92px;
+        max-height: 220px;
+        line-height: 1.7;
+      }
+
+      .gb-input::placeholder,
+      .gb-textarea::placeholder {
+        color: var(--ink-muted);
+        font-weight: 600;
+      }
+
+      .gb-input:focus,
+      .gb-textarea:focus {
+        border-color: var(--accent-rose);
+        box-shadow: 0 0 0 4px rgba(255, 137, 174, 0.22);
+      }
+
+      .gb-form-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 2px;
+      }
+
+      .gb-char-count {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+      }
+
+      .gb-submit-btn {
+        padding: 11px 24px;
+        font-size: 0.95rem;
+      }
+
+      .gb-submit-btn:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .gb-status {
+        margin: 2px 0 0;
+        min-height: 1.25em;
+        font-size: 0.86rem;
+        font-weight: 700;
+        color: var(--accent-rose-dark);
+        text-align: center;
+      }
+
+      .gb-status.is-success {
+        color: #2f8a62;
+      }
+
+      .gb-status.is-error {
+        color: #c24163;
+      }
+
+      .gb-wall {
+        background: rgba(255, 255, 255, 0.74);
+        border: 2px solid #ffffff;
+        border-radius: var(--radius-xl);
+        padding: 18px 18px 20px;
+        box-shadow: 0 14px 30px -22px rgba(175, 110, 140, 0.35);
+      }
+
+      .gb-wall-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+      }
+
+      .gb-wall-title-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .gb-wall-title {
+        margin: 0;
+        font-family: var(--font-round);
+        font-size: 1.05rem;
+        font-weight: 900;
+        color: var(--ink);
+      }
+
+      .gb-empty {
+        margin: 0;
+        padding: 18px 12px;
+        text-align: center;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+      }
+
+      .gb-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .gb-list[hidden] {
+        display: none;
+      }
+
+      .gb-note {
+        padding: 14px 15px 13px;
+        border-radius: 20px;
+        border: 1.5px solid #ffd8e4;
+        background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 236, 243, 0.88) 100%);
+        box-shadow: 0 8px 18px -14px rgba(175, 110, 140, 0.45);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        word-break: break-word;
+      }
+
+      .gb-note--lavender {
+        border-color: #e0d9ff;
+        background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 234, 255, 0.88) 100%);
+      }
+
+      .gb-note--mint {
+        border-color: #c8f0e2;
+        background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(226, 249, 240, 0.88) 100%);
+      }
+
+      .gb-note--peach {
+        border-color: #ffe0c7;
+        background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 240, 224, 0.9) 100%);
+      }
+
+      .gb-note-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .gb-note-name {
+        font-family: var(--font-round);
+        font-size: 0.92rem;
+        font-weight: 900;
+        color: var(--accent-rose-dark);
+      }
+
+      .gb-note-date {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+        white-space: nowrap;
+      }
+
+      .gb-note-text {
+        margin: 0;
+        font-size: 0.91rem;
+        font-weight: 600;
+        line-height: 1.72;
+        color: var(--ink);
+        white-space: pre-wrap;
+      }
+
+      .gb-hearts-footer {
+        margin-top: 20px;
+        padding-top: 18px;
+        border-top: 2px dashed rgba(244, 198, 215, 0.85);
+      }
+
+      @media (max-width: 640px) {
+        .gb-list {
+          grid-template-columns: 1fr;
+        }
+        .guestbook-card,
+        .gb-wall {
+          padding: 16px 14px;
+        }
+      }
+
+      /* =====================================================================
+         13. FOOTER
          ===================================================================== */
       .site-footer {
         text-align: center;
@@ -4349,18 +4592,6 @@
           </p>
 
           <p class="card-signoff">با یک عالمه عشق و اکلیل‌های تولد — ۲۱ سالگیت مبارک!</p>
-
-          <div class="card-footer-actions">
-            <button type="button" id="send-heart-btn" class="bubbly-btn">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M12 21s-7.5-4.7-9.6-9C.9 8.7 2.8 5 6.5 5c2.2 0 3.7 1.2 4.5 2.6.8-1.4 2.3-2.6 4.5-2.6 3.7 0 5.6 3.7 4.1 7-2.1 4.3-9.6 9-9.6 9z"
-                />
-              </svg>
-              یک قلب بفرست
-            </button>
-            <span class="heart-counter" id="heart-counter">۰ قلب فرستاده شد</span>
-          </div>
         </article>
       </section>
 
@@ -4629,6 +4860,83 @@
             </div>
             <p class="leaderboard-message" id="leaderboard-message">در حال گرفتن امتیازها...</p>
             <ol class="leaderboard-list" id="leaderboard-list" hidden></ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: Leave a Birthday Message for Farimah -->
+      <section id="guestbook" aria-labelledby="guestbook-heading">
+        <div class="section-head">
+          <h2 id="guestbook-heading" class="section-title">پیام برای فریماه</h2>
+          <p class="section-subtitle">
+            یک تبریک یا یادگاری قشنگ با اسمت بنویس تا برای همیشه این‌جا بمونه
+          </p>
+        </div>
+
+        <div class="guestbook-shell">
+          <div class="guestbook-card">
+            <form class="gb-form" id="gb-form" novalidate>
+              <div>
+                <label class="gb-field-label" for="gb-name-input">نام تو</label>
+                <input
+                  type="text"
+                  id="gb-name-input"
+                  class="gb-input"
+                  maxlength="24"
+                  placeholder="اسمت چیه؟"
+                  autocomplete="nickname"
+                  required
+                />
+              </div>
+              <div>
+                <label class="gb-field-label" for="gb-message-input">پیامت برای فریماه</label>
+                <textarea
+                  id="gb-message-input"
+                  class="gb-textarea"
+                  maxlength="280"
+                  rows="3"
+                  placeholder="تولدت مبارک فریماه جون! یک آرزوی قشنگ بنویس..."
+                  required
+                ></textarea>
+              </div>
+              <div class="gb-form-footer">
+                <span class="gb-char-count" id="gb-char-count">۰ / ۲۸۰</span>
+                <button type="submit" id="gb-submit-btn" class="bubbly-btn gb-submit-btn">
+                  ارسال پیام
+                </button>
+              </div>
+              <p class="gb-status" id="gb-status" role="status"></p>
+            </form>
+          </div>
+
+          <div class="gb-wall" aria-labelledby="gb-wall-heading">
+            <div class="gb-wall-head">
+              <div class="gb-wall-title-wrap">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="4" fill="#FFE6EE" stroke="#E07C9C" stroke-width="1.6"/>
+                  <path d="M4.5 7.5L12 13L19.5 7.5" stroke="#E07C9C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 11.4c-.6-1-2.1-.9-2.4.2-.3 1.1 1 2.1 2.4 2.9 1.4-.8 2.7-1.8 2.4-2.9-.3-1.1-1.8-1.2-2.4-.2z" fill="#FF7CA3"/>
+                </svg>
+                <h3 class="gb-wall-title" id="gb-wall-heading">یادگاری‌های ثبت‌شده</h3>
+              </div>
+              <button type="button" id="gb-refresh" class="leaderboard-refresh">
+                به‌روزرسانی
+              </button>
+            </div>
+            <p class="gb-empty" id="gb-empty">در حال گرفتن پیام‌ها...</p>
+            <ul class="gb-list" id="gb-list" hidden></ul>
+
+            <div class="card-footer-actions gb-hearts-footer">
+              <button type="button" id="send-heart-btn" class="bubbly-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 21s-7.5-4.7-9.6-9C.9 8.7 2.8 5 6.5 5c2.2 0 3.7 1.2 4.5 2.6.8-1.4 2.3-2.6 4.5-2.6 3.7 0 5.6 3.7 4.1 7-2.1 4.3-9.6 9-9.6 9z"
+                  />
+                </svg>
+                یک قلب بفرست
+              </button>
+              <span class="heart-counter" id="heart-counter">۰ قلب فرستاده شد</span>
+            </div>
           </div>
         </div>
       </section>
@@ -5029,14 +5337,28 @@
 
         if (sendHeartBtn) {
           sendHeartBtn.addEventListener('click', function () {
-            heartsSent += 1;
-            heartCounter.textContent = toFaDigits(heartsSent) + ' قلب فرستاده شد';
+            if (window.__farimahHearts && typeof window.__farimahHearts.send === 'function') {
+              window.__farimahHearts.send();
+            } else {
+              heartsSent += 1;
+              if (heartCounter) {
+                heartCounter.textContent = toFaDigits(heartsSent) + ' قلب فرستاده شد';
+              }
+            }
 
             const rect = sendHeartBtn.getBoundingClientRect();
             spawnConfettiBurst(rect.left + rect.width / 2, rect.top + 8, 16, 175, 'heart');
             playSparklePluck();
           });
         }
+
+        window.__farimahCelebrate = function (el) {
+          if (el && el.getBoundingClientRect) {
+            const r = el.getBoundingClientRect();
+            spawnConfettiBurst(r.left + r.width / 2, r.top + 6, 18, 185, 'heart');
+          }
+          playSparklePluck();
+        };
 
         /* 9. 21 Wishes Star Jar */
         const jarBtn = document.getElementById('jar-btn');
@@ -6769,10 +7091,14 @@
         getDocs,
         setDoc,
         updateDoc,
+        increment,
+        onSnapshot,
+        runTransaction,
         query,
         where,
         orderBy,
         limit,
+        Timestamp,
         serverTimestamp,
       } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
 
@@ -7156,6 +7482,312 @@
       };
 
       loadLeaderboard();
+
+      // Shared Global Heart Counter (/stats/hearts — live sync + debounced atomic increment batches)
+      const heartCounterEl = document.getElementById('heart-counter');
+      const heartsRef = doc(db, 'stats', 'hearts');
+      let heartsDocExists = false;
+      let serverHearts = 0;
+      let pendingHearts = 0;
+      let inFlightHearts = 0;
+      let displayedHearts = 0;
+      let heartFlushTimer = null;
+      let heartFlushing = false;
+
+      function renderHearts() {
+        const nextTotal = Math.max(displayedHearts, serverHearts + pendingHearts + inFlightHearts);
+        displayedHearts = nextTotal;
+        if (heartCounterEl) {
+          heartCounterEl.textContent = toFa(nextTotal) + ' قلب فرستاده شد';
+        }
+      }
+
+      async function flushHearts() {
+        if (heartFlushTimer) {
+          window.clearTimeout(heartFlushTimer);
+          heartFlushTimer = null;
+        }
+        if (heartFlushing || pendingHearts <= 0) return;
+        const batch = Math.min(50, pendingHearts);
+        pendingHearts -= batch;
+        inFlightHearts += batch;
+        heartFlushing = true;
+
+        try {
+          if (heartsDocExists) {
+            await updateDoc(heartsRef, {
+              count: increment(batch),
+              updatedAt: serverTimestamp(),
+            });
+          } else {
+            await runTransaction(db, async (tx) => {
+              const snap = await tx.get(heartsRef);
+              if (snap.exists()) {
+                tx.update(heartsRef, {
+                  count: increment(batch),
+                  updatedAt: serverTimestamp(),
+                });
+              } else {
+                tx.set(heartsRef, {
+                  count: batch,
+                  updatedAt: serverTimestamp(),
+                });
+              }
+            });
+            heartsDocExists = true;
+          }
+        } catch (error) {
+          const code = error && error.code ? String(error.code) : '';
+          if (code === 'not-found') {
+            heartsDocExists = false;
+            pendingHearts += batch;
+          } else {
+            pendingHearts += batch;
+            try {
+              handleFirestoreError(error, OperationType.UPDATE, 'stats/hearts');
+            } catch (_) {}
+          }
+        } finally {
+          inFlightHearts = Math.max(0, inFlightHearts - batch);
+          heartFlushing = false;
+          renderHearts();
+          if (pendingHearts > 0) {
+            heartFlushTimer = window.setTimeout(flushHearts, 900);
+          }
+        }
+      }
+
+      function scheduleHeartFlush() {
+        if (heartFlushTimer) return;
+        heartFlushTimer = window.setTimeout(flushHearts, 900);
+      }
+
+      onSnapshot(
+        heartsRef,
+        (snap) => {
+          if (snap.exists()) {
+            heartsDocExists = true;
+            const raw = Number(snap.data().count);
+            if (Number.isFinite(raw) && raw >= 0) {
+              serverHearts = Math.max(serverHearts, Math.floor(raw));
+            }
+          } else {
+            heartsDocExists = false;
+          }
+          renderHearts();
+        },
+        (error) => {
+          try {
+            handleFirestoreError(error, OperationType.GET, 'stats/hearts');
+          } catch (_) {}
+        }
+      );
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden' && pendingHearts > 0) {
+          flushHearts();
+        }
+      });
+      window.addEventListener('pagehide', () => {
+        if (pendingHearts > 0) flushHearts();
+      });
+
+      window.__farimahHearts = {
+        send() {
+          pendingHearts += 1;
+          renderHearts();
+          scheduleHeartFlush();
+        },
+        getTotal() {
+          return displayedHearts;
+        },
+      };
+
+      // Shared Birthday Messages Wall (/messages — append-only, safe textContent rendering)
+      const MESSAGES_COLLECTION = 'messages';
+      const MIN_MESSAGE_TS = Timestamp.fromMillis(1735689600000); // 2025-01-01T00:00:00Z
+      const NOTE_VARIANTS = ['', 'gb-note--lavender', 'gb-note--mint', 'gb-note--peach'];
+      const gbForm = document.getElementById('gb-form');
+      const gbNameInput = document.getElementById('gb-name-input');
+      const gbMessageInput = document.getElementById('gb-message-input');
+      const gbCharCount = document.getElementById('gb-char-count');
+      const gbSubmitBtn = document.getElementById('gb-submit-btn');
+      const gbStatus = document.getElementById('gb-status');
+      const gbList = document.getElementById('gb-list');
+      const gbEmpty = document.getElementById('gb-empty');
+      const gbRefreshBtn = document.getElementById('gb-refresh');
+
+      if (gbNameInput) {
+        try {
+          const savedName = localStorage.getItem(NAME_STORAGE_KEY);
+          if (savedName && !gbNameInput.value) gbNameInput.value = savedName;
+        } catch (e) {}
+      }
+
+      function updateGbCharCount() {
+        if (!gbCharCount || !gbMessageInput) return;
+        const len = gbMessageInput.value.length;
+        gbCharCount.textContent = toFa(len) + ' / ۲۸۰';
+      }
+
+      if (gbMessageInput) {
+        gbMessageInput.addEventListener('input', updateGbCharCount);
+        updateGbCharCount();
+      }
+
+      function setGbStatus(text, kind) {
+        if (!gbStatus) return;
+        gbStatus.textContent = text || '';
+        gbStatus.classList.remove('is-success', 'is-error');
+        if (kind === 'success') gbStatus.classList.add('is-success');
+        if (kind === 'error') gbStatus.classList.add('is-error');
+      }
+
+      function formatMessageDate(ts) {
+        if (!ts || typeof ts.toDate !== 'function') return '';
+        try {
+          return new Intl.DateTimeFormat('fa-IR', {
+            month: 'short',
+            day: 'numeric',
+          }).format(ts.toDate());
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function renderMessages(entries) {
+        if (!gbList || !gbEmpty) return;
+        gbList.textContent = '';
+        if (!entries.length) {
+          gbList.hidden = true;
+          gbEmpty.hidden = false;
+          gbEmpty.textContent = 'هنوز پیامی ثبت نشده؛ اولین نفری باش که برای فریماه می‌نویسه!';
+          return;
+        }
+        gbEmpty.hidden = true;
+        gbList.hidden = false;
+        entries.forEach((entry, idx) => {
+          const li = document.createElement('li');
+          const variant = NOTE_VARIANTS[idx % NOTE_VARIANTS.length];
+          li.className = 'gb-note' + (variant ? ' ' + variant : '');
+
+          const head = document.createElement('div');
+          head.className = 'gb-note-head';
+
+          const nameEl = document.createElement('span');
+          nameEl.className = 'gb-note-name';
+          nameEl.textContent = entry.name;
+          head.appendChild(nameEl);
+
+          const dateStr = formatMessageDate(entry.createdAt);
+          if (dateStr) {
+            const dateEl = document.createElement('span');
+            dateEl.className = 'gb-note-date';
+            dateEl.textContent = dateStr;
+            head.appendChild(dateEl);
+          }
+
+          const textEl = document.createElement('p');
+          textEl.className = 'gb-note-text';
+          textEl.textContent = entry.message;
+
+          li.appendChild(head);
+          li.appendChild(textEl);
+          gbList.appendChild(li);
+        });
+      }
+
+      async function loadMessages() {
+        if (!gbList || !gbEmpty) return;
+        if (gbRefreshBtn) gbRefreshBtn.disabled = true;
+        try {
+          const q = query(
+            collection(db, MESSAGES_COLLECTION),
+            where('createdAt', '>=', MIN_MESSAGE_TS),
+            orderBy('createdAt', 'desc'),
+            limit(30)
+          );
+          const snap = await getDocs(q);
+          const entries = snap.docs.map((d) => {
+            const data = d.data();
+            return {
+              id: d.id,
+              name: typeof data.name === 'string' ? data.name : 'دوست فریماه',
+              message: typeof data.message === 'string' ? data.message : '',
+              createdAt: data.createdAt || null,
+            };
+          }).filter((item) => item.message.trim().length > 0);
+          renderMessages(entries);
+        } catch (error) {
+          gbList.hidden = true;
+          gbEmpty.hidden = false;
+          gbEmpty.textContent = 'دریافت پیام‌ها فعلاً ممکن نیست. کمی بعد دوباره امتحان کن.';
+          try {
+            handleFirestoreError(error, OperationType.LIST, MESSAGES_COLLECTION);
+          } catch (_) {}
+        } finally {
+          if (gbRefreshBtn) gbRefreshBtn.disabled = false;
+        }
+      }
+
+      function makeMessageDocId() {
+        const rand =
+          window.crypto && typeof window.crypto.randomUUID === 'function'
+            ? window.crypto.randomUUID().replace(/-/g, '')
+            : Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+        return 'm_' + Date.now().toString(36) + '_' + rand.slice(0, 12);
+      }
+
+      if (gbForm) {
+        gbForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const cleanName = (gbNameInput ? gbNameInput.value : '').trim().slice(0, 24);
+          const cleanMessage = (gbMessageInput ? gbMessageInput.value : '').trim().slice(0, 280);
+          if (!cleanName) {
+            setGbStatus('لطفاً اسمت رو بنویس.', 'error');
+            if (gbNameInput) gbNameInput.focus();
+            return;
+          }
+          if (!cleanMessage) {
+            setGbStatus('لطفاً یک پیام کوتاه برای فریماه بنویس.', 'error');
+            if (gbMessageInput) gbMessageInput.focus();
+            return;
+          }
+
+          if (gbSubmitBtn) gbSubmitBtn.disabled = true;
+          setGbStatus('در حال ارسال پیام...', '');
+
+          try {
+            const msgRef = doc(db, MESSAGES_COLLECTION, makeMessageDocId());
+            await setDoc(msgRef, {
+              name: cleanName,
+              message: cleanMessage,
+              createdAt: serverTimestamp(),
+            });
+            try {
+              localStorage.setItem(NAME_STORAGE_KEY, cleanName);
+            } catch (err) {}
+            if (gbMessageInput) gbMessageInput.value = '';
+            updateGbCharCount();
+            setGbStatus('مرسی ' + cleanName + '! پیامت برای همیشه ثبت شد.', 'success');
+            if (window.__farimahCelebrate) window.__farimahCelebrate(gbSubmitBtn);
+            await loadMessages();
+          } catch (error) {
+            setGbStatus('ارسال پیام انجام نشد. اینترنت رو چک کن و دوباره بزن.', 'error');
+            try {
+              handleFirestoreError(error, OperationType.CREATE, MESSAGES_COLLECTION);
+            } catch (_) {}
+          } finally {
+            if (gbSubmitBtn) gbSubmitBtn.disabled = false;
+          }
+        });
+      }
+
+      if (gbRefreshBtn) {
+        gbRefreshBtn.addEventListener('click', loadMessages);
+      }
+
+      loadMessages();
     </script>
 
     <!-- Full-screen Lightning Bolt Overlay (triggers at 120+ points!) -->

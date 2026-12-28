@@ -8,8 +8,11 @@
 - `score` must be an integer between 1 and 9999.
 - `level` must be an integer between 1 and 99.
 - `createdAt` must equal the server timestamp (`request.time`).
-- Entries are strictly immutable: `update` and `delete` are denied for all clients.
+- Entries allow monotonic high-score updates only (`incoming().score > existing().score`); `delete` is denied for all clients.
 - `list` queries are capped at `limit <= 10` (Top 10 leaderboard only) and `score` must be within valid range `[1, 9999]`.
+- Shared counter `/stats/hearts` stores only non-PII `count` (`int`, `1..100000000`) and `updatedAt` (`request.time`).
+- `/stats/hearts` allows `get` only on exact doc ID `'hearts'`, denies `list` and `delete`, caps `create` at `1..50`, and enforces strictly increasing `update` capped at `+50` per write.
+- Collection `/messages/{messageId}` stores only non-PII `name` (`1..24` chars), `message` (`1..280` chars), and `createdAt` (`request.time`), append-only (`update`/`delete` denied), `list` capped at `limit <= 30`.
 - Catch-all default deny blocks every other collection and path (including `/test/connection`).
 
 ## 2. "Dirty Dozen" Payloads (Expected: PERMISSION_DENIED)
@@ -24,6 +27,12 @@
 9. **Invalid level (0 or 100+)**: `{ "name": "Ali", "score": 21, "level": 150, "createdAt": "REQUEST_TIME" }`
 10. **Forged client timestamp**: `{ "name": "Ali", "score": 21, "level": 2, "createdAt": "2020-01-01T00:00:00Z" }`
 11. **Missing required field (`level`)**: `{ "name": "Ali", "score": 21, "createdAt": "REQUEST_TIME" }`
-12. **Overwrite/Delete existing entry**: `updateDoc` or `deleteDoc` on `/leaderboard/{existingId}`
+12. **Score downgrade / delete**: lower `score` update or `deleteDoc` on `/leaderboard/{existingId}`
 13. **Poisoned document ID**: `setDoc` to `/leaderboard/<150-char string or spaces>`
 14. **Unbounded list scrape**: `getDocs(query(collection(db, 'leaderboard'), limit(500)))`
+15. **Heart counter reset/decrement**: `updateDoc('/stats/hearts', { count: 0, updatedAt: serverTimestamp() })`
+16. **Heart counter spoof spike**: `updateDoc('/stats/hearts', { count: increment(5000), updatedAt: serverTimestamp() })`
+17. **Arbitrary stats doc**: `setDoc('/stats/other', { count: 1, updatedAt: serverTimestamp() })`
+18. **Stats list or delete**: `getDocs(collection(db, 'stats'))` or `deleteDoc('/stats/hearts')`
+19. **Oversized message (281+ chars)**: `{ "name": "Mina", "message": "A".repeat(300), "createdAt": "REQUEST_TIME" }`
+20. **Message update/delete or unbounded list**: `updateDoc`/`deleteDoc` on `/messages/{id}` or `limit(100)` query

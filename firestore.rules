@@ -50,5 +50,56 @@ service cloud.firestore {
         && incoming().score > existing().score;
       allow delete: if false;
     }
+
+    function isValidHeartCounter(data) {
+      return data.keys().hasAll(['count', 'updatedAt'])
+        && data.keys().hasOnly(['count', 'updatedAt'])
+        && data.count is int
+        && data.count >= 1
+        && data.count <= 100000000
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    // Public shared heart counter (non-PII, strictly increasing by 1..50 per atomic batch, no list/delete/reset)
+    match /stats/{statId} {
+      allow get: if statId == 'hearts';
+      allow list: if false;
+      allow create: if statId == 'hearts'
+        && isValidHeartCounter(incoming())
+        && incoming().count >= 1
+        && incoming().count <= 50;
+      allow update: if statId == 'hearts'
+        && isValidHeartCounter(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['count', 'updatedAt'])
+        && incoming().count > existing().count
+        && incoming().count <= existing().count + 50;
+      allow delete: if false;
+    }
+
+    function isValidGuestbookMessage(data) {
+      return data.keys().hasAll(['name', 'message', 'createdAt'])
+        && data.keys().hasOnly(['name', 'message', 'createdAt'])
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 24
+        && data.name.matches('.*\\S.*')
+        && data.message is string
+        && data.message.size() >= 1
+        && data.message.size() <= 280
+        && data.message.matches('.*\\S.*')
+        && data.createdAt is timestamp
+        && data.createdAt == request.time;
+    }
+
+    // Public birthday guestbook messages (non-PII, append-only, capped at 30 per list query)
+    match /messages/{messageId} {
+      allow get: if isValidId(messageId);
+      allow list: if request.query.limit != null
+        && request.query.limit <= 30
+        && resource.data.createdAt >= timestamp.date(2025, 1, 1);
+      allow create: if isValidId(messageId) && isValidGuestbookMessage(incoming());
+      allow update, delete: if false;
+    }
   }
 }

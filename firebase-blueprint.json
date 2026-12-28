@@ -27,12 +27,64 @@
         }
       },
       "required": ["name", "score", "level", "createdAt"]
+    },
+    "HeartCounter": {
+      "title": "HeartCounter",
+      "description": "Shared non-PII global counter of birthday hearts sent by all visitors.",
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "description": "Total cumulative hearts sent (1 to 100000000, incremented by 1..50 per write)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest heart batch update."
+        }
+      },
+      "required": ["count", "updatedAt"]
+    },
+    "GuestbookMessage": {
+      "title": "GuestbookMessage",
+      "description": "A public birthday message left for Farimah with the sender's display name. Contains no PII.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Sender display name (1 to 24 chars).",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": ".*\\S.*"
+        },
+        "message": {
+          "type": "string",
+          "description": "Birthday wish message text (1 to 280 chars).",
+          "minLength": 1,
+          "maxLength": 280,
+          "pattern": ".*\\S.*"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the message was posted."
+        }
+      },
+      "required": ["name", "message", "createdAt"]
     }
   },
   "firestore": {
     "/leaderboard/{entryId}": {
       "schema": { "$ref": "#/entities/LeaderboardEntry" },
       "description": "Public top-10 leaderboard entries for the birthday mini-game."
+    },
+    "/stats/hearts": {
+      "schema": { "$ref": "#/entities/HeartCounter" },
+      "description": "Global persistent counter of hearts sent by all visitors."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/GuestbookMessage" },
+      "description": "Public birthday wishes and messages sent for Farimah."
     }
   }
 }
