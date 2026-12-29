@@ -59,10 +59,10 @@
         },
         "message": {
           "type": "string",
-          "description": "Birthday wish message text (1 to 280 chars).",
+          "description": "Birthday wish message text (1 to 280 chars, multiline allowed).",
           "minLength": 1,
           "maxLength": 280,
-          "pattern": ".*\\S.*"
+          "pattern": "[\\s\\S]*\\S[\\s\\S]*"
         },
         "createdAt": {
           "type": "string",

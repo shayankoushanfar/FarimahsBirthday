@@ -7741,8 +7741,18 @@
       if (gbForm) {
         gbForm.addEventListener('submit', async (e) => {
           e.preventDefault();
-          const cleanName = (gbNameInput ? gbNameInput.value : '').trim().slice(0, 24);
-          const cleanMessage = (gbMessageInput ? gbMessageInput.value : '').trim().slice(0, 280);
+          const cleanName = Array.from(
+            (gbNameInput ? gbNameInput.value : '').replace(/\s+/g, ' ').trim()
+          )
+            .slice(0, 24)
+            .join('')
+            .trim();
+          const cleanMessage = Array.from(
+            (gbMessageInput ? gbMessageInput.value : '').replace(/\r\n?/g, '\n').trim()
+          )
+            .slice(0, 280)
+            .join('')
+            .trim();
           if (!cleanName) {
             setGbStatus('لطفاً اسمت رو بنویس.', 'error');
             if (gbNameInput) gbNameInput.focus();
@@ -7773,7 +7783,14 @@
             if (window.__farimahCelebrate) window.__farimahCelebrate(gbSubmitBtn);
             await loadMessages();
           } catch (error) {
-            setGbStatus('ارسال پیام انجام نشد. اینترنت رو چک کن و دوباره بزن.', 'error');
+            const code = error && error.code ? String(error.code) : '';
+            if (code === 'permission-denied' || code === 'invalid-argument') {
+              setGbStatus('متن پیام یا نام پذیرفته نشد. لطفاً دوباره بررسی کن.', 'error');
+            } else if (code === 'resource-exhausted') {
+              setGbStatus('سهمیه روزانه ثبت پیام‌ها پر شده؛ فردا دوباره امتحان کن.', 'error');
+            } else {
+              setGbStatus('ارسال پیام انجام نشد. اتصال اینترنت یا فیلترشکن رو چک کن و دوباره بزن.', 'error');
+            }
             try {
               handleFirestoreError(error, OperationType.CREATE, MESSAGES_COLLECTION);
             } catch (_) {}
